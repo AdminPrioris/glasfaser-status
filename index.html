@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasfaserausbau – PRIORIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#243742; --muted:#79878F; --accent:#8B4140; --cream:#FFF9ED; --line:#E4E7E9;
+  --grau:#D3DADD;
+  --e1:#F2DCDA; --e2:#D7A19B; --e3:#A85F58; --e4:#8B4140;   /* Bauzone, rot */
+}
+body.orange{--e1:#FBEBC8; --e2:#F3C471; --e3:#E08A1E; --e4:#B45F12;}
+body.blau{--e1:#DCE6EA; --e2:#A9C2CC; --e3:#5E8798; --e4:#2F5A6B;}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);
+  font-family:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,sans-serif;
+  font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.topbar{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:34px}
+.topbar .wrap{max-width:1100px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:var(--muted);font-weight:600;letter-spacing:.2em;font-size:19px}
+.brand .ring{width:19px;height:19px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fff 0 34%,var(--accent) 35% 62%,#E8A33C 63% 100%)}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font-size:15px;padding:7px 13px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.nav a.aktiv{border-color:var(--e4);color:var(--e4);font-weight:600}
+.nav a:hover{border-color:var(--ink);color:var(--ink)}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,50px);line-height:1.08;color:var(--muted);margin:0 0 14px}
+h2{font-weight:300;font-size:clamp(24px,3vw,32px);color:var(--muted);margin:52px 0 10px}
+.fuer{display:inline-block;background:var(--e1);color:var(--ink);padding:9px 16px;font-weight:600;
+  font-size:17px;margin-bottom:16px}
+p.lead{font-size:20px;margin:0 0 24px}
+.waehler{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--cream);
+  padding:16px 20px;margin:26px 0}
+.waehler label{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.waehler select{font:inherit;font-size:20px;padding:10px 14px;border:1px solid var(--ink);background:#fff;
+  color:var(--ink);min-width:260px}
+.waehler .stand{margin-left:auto;font-size:14px;color:var(--muted)}
+
+/* Etappen-Leiste */
+.etappen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0 8px}
+.etappen div{padding:11px 12px;background:#F2F4F5;color:var(--muted);font-size:15px;
+  border-bottom:5px solid #E3E7E9;transition:background .3s,color .3s,border-color .3s}
+.etappen div b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.etappen div.ok{background:var(--e1);color:var(--ink);border-bottom-color:var(--e2)}
+.etappen div.nun{background:var(--e4);color:#fff;border-bottom-color:var(--e4);font-weight:600}
+@media(max-width:640px){.etappen{grid-template-columns:1fr 1fr}}
+
+.stand-box{border:1px solid var(--line);border-top:5px solid var(--e4);padding:22px 24px;margin:18px 0}
+.stand-box .wo{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stand-box h3{margin:2px 0 8px;font-size:27px;font-weight:600;line-height:1.2}
+.stand-box p{margin:0;font-size:18px}
+.stand-box .seit{font-size:15px;color:var(--muted);margin-top:8px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:640px){.zwei{grid-template-columns:1fr}}
+.box{padding:14px 17px}
+.box .et{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin-bottom:3px}
+.box.naechst{background:#F3F5F6}
+.box.tun{background:var(--cream)}
+.box b{font-size:18px}
+details{margin:22px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--accent);font-size:17px}
+.phase{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+.phase .nr{flex:0 0 26px;height:26px;border-radius:50%;background:#EEF1F2;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.phase.ok{color:var(--ink)} .phase.ok .nr{background:var(--e2);color:#fff}
+.phase.nun{color:var(--ink);font-weight:600} .phase.nun .nr{background:var(--e4);color:#fff}
+.phase .tx b{display:block}
+.phase .tx span{font-weight:400;color:var(--muted);font-size:15px}
+.hinweis{background:#F7F8F8;border-left:4px solid var(--e2);padding:14px 18px;font-size:16.5px;margin:22px 0}
+.leer{border:1px dashed var(--line);padding:24px;color:var(--muted)}
+
+/* Karte */
+.karte-box{margin:26px 0}
+svg#karte{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.bg{fill:#F7F8F8}
+.ctx path{fill:#EDEFF0;stroke:#F7F8F8;stroke-width:1;vector-effect:non-scaling-stroke}
+.gde path{fill:var(--grau);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;transition:fill .35s}
+.gde{cursor:pointer;outline:none}
+.gde:hover path{stroke:var(--ink);stroke-width:2}
+.gde.sel path{stroke:var(--ink);stroke-width:2.6}
+.bz path{fill:#fff;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;paint-order:stroke;
+  vector-effect:non-scaling-stroke;transition:fill .35s,stroke .35s}
+.et1 path{fill:var(--grau);stroke:var(--grau);stroke-width:0.8;stroke-linejoin:round;paint-order:stroke;
+  vector-effect:non-scaling-stroke;transition:fill .35s,stroke .35s}
+body.bauzone #etappe1{display:none}
+body.ausserhalb .gde path{fill-opacity:.45}
+body.ausserhalb .et1 path{stroke:#4A3326;stroke-width:1.5;fill-opacity:1}
+body.ausserhalb .bz path{fill:#FFFFFF;stroke:#C9D0D3}
+body.nur-aussen .bz path{fill:#FFFFFF;stroke:#C9D0D3}
+.lbl{font-weight:600;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(60,40,40,.5);
+  stroke-width:2.4px;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+#bzlabels{display:none}
+.kartenlegende{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+.kartenlegende span{display:inline-flex;align-items:center;gap:6px;margin:0 9px}
+.kartenlegende i{width:13px;height:13px;display:inline-block}
+.tabelle{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+.tabelle th,.tabelle td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.tabelle th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tabelle tr.hl{background:var(--cream)}
+.tabelle tr.folge td:first-child{border-bottom:none}
+.tabelle td.gbt{color:var(--muted);white-space:nowrap}
+.kartenlegende .hint{display:block;margin-top:6px;font-size:13px}
+.tabelle td.swz{white-space:nowrap;color:var(--ink)}
+.sw{margin-top:14px;padding:13px 16px;background:#F0F4F6;border-left:4px solid #7FA3B4;font-size:16.5px}
+.sw .et{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E8798;
+  font-weight:600;margin-bottom:3px}
+.sw .et i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+.sw .q{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tabelle .bal{height:8px;background:#EDEFF0;width:110px}
+.tabelle .bal i{display:block;height:100%;background:var(--e3)}
+.weiter{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 10px}
+@media(max-width:640px){.weiter{grid-template-columns:1fr}}
+.weiter a{display:block;padding:16px 18px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.weiter a:hover{border-color:var(--ink)}
+.weiter a b{display:block;font-size:18px;color:var(--accent)}
+.weiter a span{font-size:15px;color:var(--muted)}
+footer{margin:60px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+
+<style>
+.adr{background:var(--cream);padding:20px 22px 16px;margin:22px 0 10px;border-top:5px solid var(--e4)}
+.adr-label{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.adr-feld{display:flex;gap:8px;position:relative}
+.adr-feld input{flex:1;font:inherit;font-size:20px;padding:11px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);min-width:0}
+.adr-feld input::-webkit-search-cancel-button{-webkit-appearance:none}
+.adr-feld button{font:inherit;font-size:17px;font-weight:600;padding:0 20px;border:1px solid var(--e4);background:var(--e4);color:#fff;cursor:pointer}
+.adr-feld button:hover{filter:brightness(1.1)}
+.adr-liste{background:#fff;border:1px solid var(--ink);border-top:none;max-height:330px;overflow:auto;margin-top:-1px;box-shadow:0 8px 20px rgba(36,55,66,.12);position:relative;z-index:5}
+.adr-liste div{padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.adr-liste div:last-child{border-bottom:none}
+.adr-liste div.akt,.adr-liste div:hover{background:var(--cream)}
+.adr-liste div small{display:block;color:var(--muted);font-size:14px}
+.adr-liste div.info{cursor:default;color:var(--muted);font-size:15px}
+.adr-liste div.info:hover{background:#fff}
+.adr-hint{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.adr-res{background:#fff;border:1px solid var(--line);border-top:5px solid var(--e4);padding:20px 22px;margin-top:16px}
+.adr-res.rot{--e1:#F2DCDA;--e2:#D7A19B;--e3:#A85F58;--e4:#8B4140}
+.adr-res.orange{--e1:#FBEBC8;--e2:#F3C471;--e3:#E08A1E;--e4:#B45F12}
+.adr-res .wo{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.adr-res .adr-adr{font-size:19px;font-weight:600;margin:2px 0 10px}
+.adr-res .adr-adr .gde{font-weight:400;color:var(--muted)}
+.adr-res h3{margin:0 0 6px;font-size:27px;font-weight:600;line-height:1.2;color:var(--e4)}
+.adr-res p.adr-lead{margin:0 0 6px;font-size:17.5px}
+.adr-res .zwei{margin-top:12px}
+.adr-res .box b{display:block}
+.adr-res .box span.sub{display:block;font-size:14.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.adr-res .box.stand{background:#F3F5F6} .adr-res .box.inb{background:#F0F4F6;border-left:4px solid #7FA3B4}
+.adr-etappen{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:640px){.adr-etappen{grid-template-columns:1fr}}
+.adr-etappen .box{background:#F3F5F6}
+.adr-aktionen{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.adr-aktionen a{display:inline-block;padding:10px 16px;border:1px solid var(--e4);color:var(--e4);text-decoration:none;font-weight:600;font-size:16px;background:#fff}
+.adr-aktionen a.haupt{background:var(--e4);color:#fff}
+.adr-aktionen a:hover{filter:brightness(1.08)}
+.adr-klein{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.adr-res.leer{border-top-color:var(--muted)}
+.adr-res.leer h3{color:var(--ink);font-size:22px}
+.adr-banner{background:var(--cream);border-left:4px solid var(--e4);padding:12px 16px;margin:12px 0 0;font-size:16.5px}
+.adr-banner b{color:var(--e4)}
+.gebiet-block.adr-mark{outline:3px solid var(--e4);outline-offset:10px;margin-bottom:28px}
+</style>
+
+<style>
+.ueb-lead{margin:0 0 14px;font-size:17px;color:var(--muted)}
+.ueb-legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:0 0 6px}
+.ueb-legende span{display:inline-flex;align-items:center;gap:6px}
+.ueb-legende i{width:14px;height:10px;display:inline-block}
+.l-planung{background:#E6EBEE} .l-akquisition{background:#C9D5DB} .l-bau{background:#7FA3B4} .l-bereit{background:#2F5A6B}
+.l-heute{width:2px!important;height:14px!important;background:#8B4140}
+.ueb-achse{position:relative;height:22px;margin:4px 0 2px 0;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.ueb-achse span{position:absolute;top:2px;transform:translateX(-50%)}
+.ueb-achse span::before{content:'';position:absolute;left:50%;top:18px;height:5px;border-left:1px solid var(--line)}
+.ab-row.achse-row{cursor:default;padding:0 4px}
+.ab-row.achse-row:hover{background:none}
+.gde-block .ueb-achse{height:18px;margin:0;font-size:11.5px}
+.gde-block{border-top:1px solid var(--line);padding:14px 0 10px}
+.gde-block:last-child{border-bottom:1px solid var(--line)}
+.gde-kopf{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 6px}
+.gde-kopf h3{margin:0;font-size:21px;font-weight:600;color:var(--ink)}
+.gde-kopf .gde-ziel{font-size:15px;color:var(--muted)}
+.ab-row{display:grid;grid-template-columns:minmax(150px,230px) 1fr minmax(120px,170px);gap:0 14px;align-items:center;
+  padding:6px 4px;margin:0 -4px;cursor:pointer;border-radius:2px}
+.ab-row:hover,.ab-row.offen{background:var(--cream)}
+.ab-row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ab-name{font-size:15.5px;line-height:1.3;color:var(--ink)}
+.ab-name small{display:block;color:var(--muted);font-size:13px}
+.ab-bar{position:relative;height:18px;background:#F2F4F5;overflow:visible}
+.ab-bar .jahr{position:absolute;top:0;bottom:0;border-left:1px solid #fff}
+.ab-bar .seg{position:absolute;top:0;bottom:0}
+.seg.planung{background:#E6EBEE} .seg.akquisition{background:#C9D5DB} .seg.bau{background:#7FA3B4} .seg.bereit{background:#2F5A6B}
+.seg.offen{background:repeating-linear-gradient(135deg,#E6EBEE 0 6px,#F7F8F8 6px 12px)}
+.ab-bar .heute{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:#8B4140}
+.ab-bar .marke{position:absolute;top:-4px;width:0;height:0;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #2F5A6B}
+.ab-ende{font-size:14.5px;line-height:1.3;color:var(--ink);text-align:right}
+.ab-ende b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ab-ende .chip{display:inline-block;margin-top:3px;padding:1px 8px;font-size:12.5px;background:#2F5A6B;color:#fff;border-radius:2px}
+.ab-ende .chip.vor{background:#E6EBEE;color:var(--ink)} .ab-ende .chip.planung{background:#C9D5DB;color:var(--ink)}
+.ab-ende .chip.akquisition{background:#7FA3B4} .ab-ende .chip.bau{background:#5E8798} .ab-ende .chip.offen{background:#F2F4F5;color:var(--muted);border:1px solid var(--line)}
+.ab-detail{grid-column:1/-1;padding:10px 6px 14px;display:none}
+.ab-row.offen .ab-detail{display:block}
+.ab-phasen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+.ab-phasen div{padding:9px 11px;background:#F2F4F5;color:var(--muted);font-size:14.5px;border-bottom:4px solid #E3E7E9;line-height:1.35}
+.ab-phasen div b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ab-phasen div span{display:block;color:var(--ink);font-size:14.5px}
+.ab-phasen div.ok{background:#E6EBEE;border-bottom-color:#C9D5DB;color:var(--ink)}
+.ab-phasen div.nun{background:#2F5A6B;border-bottom-color:#2F5A6B;color:#fff}
+.ab-phasen div.nun b,.ab-phasen div.nun span{color:#fff}
+.ab-jetzt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab-jetzt .box{padding:12px 15px;font-size:16px}
+.ab-jetzt .box.stand{background:#F3F5F6}.ab-jetzt .box.tun{background:var(--cream)}
+.ab-jetzt .box .et{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.ab-hinweis{margin:10px 0 0;padding:10px 14px;background:#FFF4E5;border-left:4px solid #E08A1E;font-size:15px}
+.gde-info{margin:2px 0 10px;padding:10px 14px;background:#FFF4E5;border-left:4px solid #E08A1E;font-size:15px;line-height:1.45}
+.gde-info b{margin-right:6px}
+.gde-info .stand{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.ab-links{margin:12px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.ab-links a{color:var(--accent);font-weight:600;text-decoration:none}
+.ab-links a:hover{text-decoration:underline}
+.ueb-klein{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.45}
+@media(max-width:720px){
+  .ab-row{grid-template-columns:1fr;gap:4px 0}
+  .ab-ende{text-align:left}
+  .ab-phasen{grid-template-columns:1fr 1fr}
+  .ab-jetzt{grid-template-columns:1fr}
+  .ueb-achse{display:none}
+}
+/* Adresskarte: ein einzelner Balken */
+.adr-balken{margin:12px 0 4px}
+.adr-balken .ab-bar{height:16px}
+.adr-balken .ab-ende{text-align:left;margin-top:8px}
+.adr-balken .achse{position:relative;height:16px;font-size:12px;color:var(--muted)}
+.adr-balken .achse span{position:absolute;transform:translateX(-50%)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-594KTN9ZW4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-594KTN9ZW4',{anonymize_ip:true});</script>
+
+<style>
+.weiter{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:720px){.weiter{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="rot ">
+<div class="topbar"><div class="wrap">
+  <div class="brand"><span class="ring"></span>PRIORIS</div>
+  <nav class="nav">
+    <a href="index.html" class="aktiv">Start</a>
+    <a href="bauzone.html" >In der Bauzone</a>
+    <a href="ausserhalb-bauzone.html" >Ausserhalb der Bauzone</a>
+    <a href="nachbestellung.html" >Nachbestellen</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+<h1>Wo steht der Glasfaserausbau bei Ihnen?</h1>
+<p class="lead">Die PRIORIS Verbund AG bringt bis 2029 in 13 Gemeinden Glasfaser bis ins Haus – zusammen
+mit der Swisscom und der Cablex. Geben Sie Ihre Adresse ein, oder schauen Sie unten, wo Ihre Gemeinde steht.</p>
+
+
+<section class="adr" id="adr" aria-label="Adressabfrage">
+  <label class="adr-label" for="adr-in">Meine Adresse prüfen</label>
+  <div class="adr-feld">
+    <input id="adr-in" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+      placeholder="Strasse Nr, Ort – z. B. Dorfstrasse 5, Ruswil" aria-label="Adresse eingeben"
+      aria-autocomplete="list" aria-controls="adr-liste">
+    <button id="adr-los" type="button">Prüfen</button>
+  </div>
+  <div class="adr-liste" id="adr-liste" role="listbox" hidden></div>
+  <p class="adr-hint">Sie sehen, ob Ihr Haus in der Bauzone oder ausserhalb liegt, in welcher Phase der Ausbau steht und wann die Glasfaser voraussichtlich kommt.</p>
+  <div id="adr-resultat" aria-live="polite"></div>
+</section>
+
+
+
+<h2 id="ueb-titel">Alle Gemeinden im Überblick</h2>
+<p class="ueb-lead">Je Gemeinde ein Balken pro Bauabschnitt: wo der Ausbau heute steht und ab wann der
+Anschluss voraussichtlich bereit ist. Klicken Sie auf einen Abschnitt für die Einzelheiten.</p>
+<div class="ueb-legende" aria-hidden="true">
+  <span><i class="l-planung"></i>Planung</span><span><i class="l-akquisition"></i>Akquisition</span>
+  <span><i class="l-bau"></i>Bau</span><span><i class="l-bereit"></i>Anschluss bereit</span>
+  <span><i class="l-heute"></i>heute</span>
+</div>
+<div class="ab-row achse-row" aria-hidden="true"><div></div><div class="ueb-achse" id="ueb-achse"></div><div></div></div>
+<div id="uebersicht"></div>
+<p class="ueb-klein" id="ueb-stand"></p>
+
+
+<h2>So läuft es ab</h2>
+<div class="weiter">
+  <a href="bauzone.html"><b>Mein Haus steht in der Bauzone</b>
+    <span>Im Dorf, im eingezonten Gebiet. Die Swisscom baut – Sie brauchen den Swisscom-Erschliessungsvertrag,
+    aber keinen PRIORIS-Basisvertrag.</span></a>
+  <a href="ausserhalb-bauzone.html"><b>Mein Haus steht ausserhalb der Bauzone</b>
+    <span>Hof, Weiler oder Einzelliegenschaft. Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt –
+    zuerst der Basisvertrag, dann der Erschliessungsvertrag.</span></a>
+  <a href="nachbestellung.html"><b>Ich habe nicht bestellt</b>
+    <span>Nachbestellen, solange der Rollout läuft – oder später als Nacherschliessung.</span></a>
+</div>
+
+<footer>Bauprogramm: Cablex und Swisscom; Statusangaben: PRIORIS Verbund AG. Termine sind Richtwerte, keine Zusagen.
+Massgebend für Ihre Adresse ist der Verfügbarkeits-Checker der Swisscom.</footer>
+</main>
+
+<script>
+const MODUS = 'start';
+const EINGEBAUT = {
+ "stand": "2026-09-17",
+ "schritte": {
+  "bauzone": [
+   {
+    "n": 1,
+    "kurz": "Grundlagen",
+    "jetzt": "Die Swisscom erstellt die Grobplanung, legt den Perimeter fest und setzt den Zeitplan.",
+    "tun": "Nichts. In der Bauzone brauchen Sie keinen PRIORIS-Basisvertrag."
+   },
+   {
+    "n": 2,
+    "kurz": "Netzdesign",
+    "jetzt": "Die Swisscom plant das Netz im Detail nach ihren eigenen Baurichtlinien.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 3,
+    "kurz": "Rollout-Freigabe",
+    "jetzt": "Die Swisscom beauftragt den Totalunternehmer – in der Regel Cablex – mit dem Ausbau.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 4,
+    "kurz": "Information",
+    "jetzt": "Sie erhalten einen Informationsbrief der Swisscom.",
+    "tun": "Brief aufbewahren und auf die Kontaktaufnahme reagieren."
+   },
+   {
+    "n": 5,
+    "kurz": "Gebäudeaufnahme",
+    "jetzt": "Hausbesuch: Der Leitungsweg, der Hauseintrittskasten und die Anschlussdosen werden aufgenommen.",
+    "tun": "Termin vereinbaren und Zugang zum Haus ermöglichen."
+   },
+   {
+    "n": 6,
+    "kurz": "Vertrag",
+    "jetzt": "Der Swisscom FTTH-Erschliessungsvertrag wird abgeschlossen.",
+    "tun": "Vertrag unterschreiben. Ohne diesen Vertrag wird Ihr Haus nicht erschlossen."
+   },
+   {
+    "n": 7,
+    "kurz": "Bewilligungen",
+    "jetzt": "Die Swisscom sichert Zustimmungen, Durchleitungsrechte und Bewilligungen.",
+    "tun": "Falls Leitungen über Ihr Land führen: Unterlagen prüfen und unterschreiben."
+   },
+   {
+    "n": 8,
+    "kurz": "Vorbereitung",
+    "jetzt": "Material, Termine und Details für die Bauausführung werden bereitgestellt.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 9,
+    "kurz": "Netzbau",
+    "jetzt": "Es wird gebaut: Zuleitung, Hausanschluss, Hauseintrittskasten und Anschlussdosen.",
+    "tun": "Zugang zum Haus ermöglichen und Termine mit dem Bauunternehmen abstimmen."
+   },
+   {
+    "n": 10,
+    "kurz": "Abschluss",
+    "jetzt": "Abnahme und Dokumentation; das Netz wird für alle Anbieter freigegeben.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 11,
+    "kurz": "Inbetriebnahme",
+    "jetzt": "Die Anschlüsse werden aktiviert und sind nutzbar.",
+    "tun": "Internet-Abo beim Anbieter Ihrer Wahl bestellen."
+   }
+  ],
+  "ausserhalb": [
+   {
+    "n": 1,
+    "kurz": "Bestellung eröffnet",
+    "jetzt": "PRIORIS verschickt die Briefe für den Basisvertrag und nimmt Bestellungen entgegen; die Swisscom gibt grünes Licht für die Umsetzung.",
+    "tun": "Basisvertrag bestellen. Nur wer bestellt, kommt in die Gebäudeliste."
+   },
+   {
+    "n": 2,
+    "kurz": "Grobplanung",
+    "jetzt": "Die Swisscom erstellt die Grobplanung und die Engpasskarten; PRIORIS schätzt die Kosten möglicher Engpassarbeiten ab.",
+    "tun": "Basisvertrag abschliessen, falls noch nicht geschehen."
+   },
+   {
+    "n": 3,
+    "kurz": "Basisvertrag",
+    "jetzt": "PRIORIS informiert die Eigentümerschaft und schliesst die kostenpflichtigen Basisverträge ab.",
+    "tun": "Basisvertrag unterschreiben und einsenden. Das ist der entscheidende Schritt."
+   },
+   {
+    "n": 4,
+    "kurz": "Gebäudeliste",
+    "jetzt": "PRIORIS übermittelt die verbindlich bestellten Gebäude und Wohnungen an die Swisscom.",
+    "tun": "Nichts mehr – wer jetzt noch bestellt, läuft über die Nachbestellung."
+   },
+   {
+    "n": 5,
+    "kurz": "Detaildesign",
+    "jetzt": "Die Swisscom erstellt das Detaildesign und bestellt bei PRIORIS die nötigen Engpassbeseitigungen.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 6,
+    "kurz": "Rechte & Finanzierung",
+    "jetzt": "Machbarkeit und Finanzierung werden geprüft; PRIORIS schliesst die Durchleitungsvereinbarungen ab.",
+    "tun": "Durchleitungsrecht unterschreiben, wenn die Leitung über Ihr Land führt. Das ist der häufigste Grund für Verzögerungen."
+   },
+   {
+    "n": 7,
+    "kurz": "Einzelvertrag",
+    "jetzt": "PRIORIS und Swisscom schliessen den Einzelvertrag für Ihre Gemeinde ab; Ausbauumfang und Startdatum stehen fest.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 8,
+    "kurz": "Bauvorbereitung",
+    "jetzt": "Die Swisscom beauftragt den Totalunternehmer, PRIORIS bereitet die Tiefbauarbeiten vor.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 9,
+    "kurz": "Erschliessungsvertrag",
+    "jetzt": "Informationsbrief und Hausbesuch der Swisscom; der FTTH-Erschliessungsvertrag wird abgeschlossen.",
+    "tun": "Termin wahrnehmen und den Erschliessungsvertrag unterschreiben. Der Basisvertrag bleibt Voraussetzung."
+   },
+   {
+    "n": 10,
+    "kurz": "Tiefbau",
+    "jetzt": "PRIORIS baut die Engpassbeseitigungen: Gräben, Rohre und Schachtanpassungen.",
+    "tun": "Zufahrt freihalten und Absprachen mit der Bauleitung treffen."
+   },
+   {
+    "n": 11,
+    "kurz": "Abnahme & Übergabe",
+    "jetzt": "Die gebauten Abschnitte werden abgenommen und unentgeltlich an die Swisscom übertragen.",
+    "tun": "Nichts."
+   },
+   {
+    "n": 12,
+    "kurz": "Glasfaser einziehen",
+    "jetzt": "Die Swisscom baut das Glasfasernetz bis ins Haus, inklusive Hauseintrittskasten und Anschlussdosen.",
+    "tun": "Zugang zum Haus ermöglichen."
+   },
+   {
+    "n": 13,
+    "kurz": "Inbetriebnahme",
+    "jetzt": "Freigabe und technische Inbetriebnahme; PRIORIS informiert Gemeinde und Eigentümerschaft.",
+    "tun": "Internet-Abo beim Anbieter Ihrer Wahl bestellen."
+   }
+  ],
+  "nachbestellung": [
+   {
+    "n": 1,
+    "kurz": "Bestellung",
+    "jetzt": "PRIORIS nimmt die Nachbestellung entgegen und klärt Basisvertrag, Gebäude und Wohnungen ab; die Swisscom prüft den Planungs- und Baustand.",
+    "tun": "Nachbestellung bei PRIORIS melden – je früher, desto grösser die Chance, im laufenden Rollout mitzukommen."
+   },
+   {
+    "n": 2,
+    "kurz": "Prüfung",
+    "jetzt": "Die Swisscom prüft Netzdesign, Auftrag und Baufortschritt, PRIORIS die Rechte, Bewilligungen, den Tiefbau und die Mehrkosten.",
+    "tun": "Rückfragen rasch beantworten."
+   },
+   {
+    "n": 3,
+    "kurz": "Entscheid",
+    "jetzt": "Gemeinsamer Entscheid: Aufnahme, Aufnahme mit Auflagen und Mehrkosten, spätere Nacherschliessung oder begründete Ablehnung.",
+    "tun": "Entscheid und allfällige Mehrkosten prüfen."
+   },
+   {
+    "n": 4,
+    "kurz": "Umsetzung",
+    "jetzt": "Gebäudeliste und Planung werden angepasst; die Bestellung steigt beim aktuellen Prozessschritt wieder ein.",
+    "tun": "Basisvertrag bestätigen und den weiteren Ablauf wie gewohnt durchlaufen."
+   }
+  ]
+ },
+ "etappen": {
+  "bauzone": [
+   {
+    "k": "A",
+    "name": "Planung",
+    "phasen": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "k": "B",
+    "name": "Kontakt & Vertrag",
+    "phasen": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "k": "C",
+    "name": "Bau",
+    "phasen": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "k": "D",
+    "name": "Anschluss bereit",
+    "phasen": [
+     10,
+     11
+    ]
+   }
+  ],
+  "ausserhalb": [
+   {
+    "k": "A",
+    "name": "Bestellen",
+    "phasen": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "k": "B",
+    "name": "Planen & Sichern",
+    "phasen": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "k": "C",
+    "name": "Bau",
+    "phasen": [
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "k": "D",
+    "name": "Anschluss bereit",
+    "phasen": [
+     12,
+     13
+    ]
+   }
+  ],
+  "nachbestellung": [
+   {
+    "k": "A",
+    "name": "Bestellung",
+    "phasen": [
+     1
+    ]
+   },
+   {
+    "k": "B",
+    "name": "Prüfung",
+    "phasen": [
+     2
+    ]
+   },
+   {
+    "k": "C",
+    "name": "Entscheid",
+    "phasen": [
+     3
+    ]
+   },
+   {
+    "k": "D",
+    "name": "Umsetzung",
+    "phasen": [
+     4
+    ]
+   }
+  ]
+ },
+ "gemeinden": [
+  {
+   "bfs": 1098,
+   "name": "Ruswil",
+   "id": "gde-ruswil",
+   "ziel": "2027",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Ruswil Ost",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2654200,
+      1214600
+     ],
+     "schritt": 9,
+     "seit": "2026-06",
+     "naechster_termin": "2026-Q4"
+    },
+    {
+     "name": "Ruswil West",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2651700,
+      1214400
+     ],
+     "schritt": 5,
+     "seit": "2026-05",
+     "naechster_termin": "2026-Q4"
+    },
+    {
+     "name": "Ruswil, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 10,
+     "seit": "2026-06",
+     "naechster_termin": "2026-Q4"
+    },
+    {
+     "name": "Ruswil, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 8,
+     "seit": "2026-06",
+     "naechster_termin": "2027-Q4"
+    }
+   ]
+  },
+  {
+   "bfs": 1129,
+   "name": "Fischbach",
+   "id": "gde-fischbach",
+   "ziel": "2027",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Fischbach",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2635403,
+      1222156
+     ],
+     "schritt": 9,
+     "seit": "2026-06",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Fischbach, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 8,
+     "seit": "2026-05",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Fischbach, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 6,
+     "seit": "2026-05",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1002,
+   "name": "Entlebuch",
+   "id": "gde-entlebuch",
+   "ziel": "2028",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Entlebuch",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2652839,
+      1201649
+     ],
+     "schritt": 4,
+     "seit": "2026-04",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Entlebuch, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 6,
+     "seit": "2026-03",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Entlebuch, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 4,
+     "seit": "2026-03",
+     "naechster_termin": "2028-Q4"
+    }
+   ]
+  },
+  {
+   "bfs": 1132,
+   "name": "Hergiswil bei Willisau",
+   "id": "gde-hergiswil-bei-willisau",
+   "ziel": "2028",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Hergiswil",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2639417,
+      1211448
+     ],
+     "schritt": 4,
+     "seit": "2026-04",
+     "naechster_termin": "2026-Q4"
+    },
+    {
+     "name": "Hergiswil bei Willisau, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 6,
+     "seit": "2026-03",
+     "naechster_termin": "2026-Q4"
+    },
+    {
+     "name": "Hergiswil bei Willisau, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 4,
+     "seit": "2026-03",
+     "naechster_termin": "2027-Q4"
+    }
+   ]
+  },
+  {
+   "bfs": 1010,
+   "name": "Escholzmatt-Marbach",
+   "id": "gde-escholzmatt-marbach",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Escholzmatt",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2636507,
+      1193389
+     ],
+     "schritt": 2,
+     "seit": "2026-07",
+     "naechster_termin": "2028-Q3"
+    },
+    {
+     "name": "Marbach",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2635153,
+      1189370
+     ],
+     "schritt": 2,
+     "seit": "2026-07",
+     "naechster_termin": "2028-Q4"
+    },
+    {
+     "name": "Escholzmatt-Marbach, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 3,
+     "seit": "2026-06",
+     "naechster_termin": "2028-Q4"
+    },
+    {
+     "name": "Escholzmatt-Marbach, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-06",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1007,
+   "name": "Romoos",
+   "id": "gde-romoos",
+   "ziel": "2028",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Romoos",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2642329,
+      1205933
+     ],
+     "schritt": 1,
+     "seit": "2026-06",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Romoos, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 3,
+     "seit": "2026-06",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Romoos, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-06",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1136,
+   "name": "Menznau",
+   "id": "gde-menznau",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Menznau",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2645455,
+      1212998
+     ],
+     "schritt": 1,
+     "seit": "2026-07",
+     "naechster_termin": "2029-Q4"
+    },
+    {
+     "name": "Menznau, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 3,
+     "seit": "2026-07",
+     "naechster_termin": "2029-Q4"
+    },
+    {
+     "name": "Menznau, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-07",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1004,
+   "name": "Flühli",
+   "id": "gde-fluhli",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Flühli",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2643764,
+      1188616
+     ],
+     "schritt": 1,
+     "seit": "2026-07",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Sörenberg",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2645250,
+      1186149
+     ],
+     "schritt": 1,
+     "seit": "2026-07",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Flühli, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 3,
+     "seit": "2026-07",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Flühli, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-07",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1005,
+   "name": "Hasle (LU)",
+   "id": "gde-hasle-lu",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Hasle",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2649482,
+      1199792
+     ],
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Hasle (LU), Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2027-Q4"
+    },
+    {
+     "name": "Hasle (LU), Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1008,
+   "name": "Schüpfheim",
+   "id": "gde-schupfheim",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Schüpfheim",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2643191,
+      1199497
+     ],
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2028-Q4"
+    },
+    {
+     "name": "Schüpfheim, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2028-Q4"
+    },
+    {
+     "name": "Schüpfheim, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1107,
+   "name": "Wolhusen",
+   "id": "gde-wolhusen",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Wolhusen",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2646335,
+      1211801
+     ],
+     "schritt": 11,
+     "seit": "2024-01",
+     "naechster_termin": ""
+    },
+    {
+     "name": "Wolhusen, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Wolhusen, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1131,
+   "name": "Grossdietwil",
+   "id": "gde-grossdietwil",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Grossdietwil",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2635538,
+      1227014
+     ],
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2029-Q4"
+    },
+    {
+     "name": "Grossdietwil, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2029-Q4"
+    },
+    {
+     "name": "Grossdietwil, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": ""
+    }
+   ]
+  },
+  {
+   "bfs": 1139,
+   "name": "Pfaffnau",
+   "id": "gde-pfaffnau",
+   "ziel": "2029",
+   "solidaritaet": {
+    "betrag": 0,
+    "anzahl": 0
+   },
+   "gebiete": [
+    {
+     "name": "Pfaffnau",
+     "zone": "bauzone",
+     "teil": "bauzone",
+     "ort": [
+      2635083,
+      1230119
+     ],
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2027-Q3"
+    },
+    {
+     "name": "Pfaffnau, Bauetappe 1",
+     "zone": "ausserhalb",
+     "teil": "etappe1",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": "2027-Q2"
+    },
+    {
+     "name": "Pfaffnau, Bauetappe 2",
+     "zone": "ausserhalb",
+     "teil": "etappe2",
+     "schritt": 1,
+     "seit": "2026-08",
+     "naechster_termin": ""
+    }
+   ]
+  }
+ ],
+ "namen": {
+  "bauzone": "In der Bauzone",
+  "etappe1": "Ausserhalb Bauzone – Bauetappe 1",
+  "etappe2": "Ausserhalb Bauzone – Bauetappe 2"
+ },
+ "erklaerung": {
+  "etappe1": "Diese Gebiete werden zuerst erschlossen.",
+  "etappe2": "Diese Gebiete folgen in der zweiten Bauetappe."
+ }
+};
+const EINGEBAUT_TERMINE = {
+ "stand": "2026-12-07",
+ "gebiete": {
+  "gde-ruswil|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-entlebuch|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2026.",
+   "kurz": "Dezember 2026",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-entlebuch|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Oktober 2027.",
+   "kurz": "Oktober 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-entlebuch|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-hergiswil-bei-willisau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hergiswil-bei-willisau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hergiswil-bei-willisau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2027.",
+   "kurz": "Dezember 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Februar 2028 bis Mai 2028.",
+   "kurz": "Februar 2028 bis Mai 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-escholzmatt-marbach|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Oktober 2028.",
+   "kurz": "Oktober 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Oktober 2028.",
+   "kurz": "Oktober 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Gebaut – ein Glasfaser-Abo ist aber wegen einer Verfügung der Wettbewerbskommission noch gesperrt.",
+   "kurz": "gebaut, gesperrt",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 5 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-menznau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-menznau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-menznau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-fluhli|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich September 2027 bis Dezember 2027.",
+   "kurz": "September 2027 bis Dezember 2027",
+   "quelle": "Stichprobe von 4 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fluhli|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich März 2028 bis Juni 2028.",
+   "kurz": "März 2028 bis Juni 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fluhli|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027.",
+   "kurz": "November 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-fluhli|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-hasle-lu|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 3 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hasle-lu|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hasle-lu|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-schupfheim|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-schupfheim|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-schupfheim|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-wolhusen|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 3 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-wolhusen|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-wolhusen|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-grossdietwil|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-grossdietwil|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-grossdietwil|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-pfaffnau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-pfaffnau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-pfaffnau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  }
+ }
+};
+const EINGEBAUT_PLANUNG = {"stand": "2026-12-07", "phasen": [{"k": "planung", "name": "Planung"}, {"k": "akquisition", "name": "Akquisition"}, {"k": "bau", "name": "Bau"}, {"k": "bereit", "name": "Anschluss bereit"}], "gemeinden": {}, "abschnitte": [{"id": "gde-ruswil|bz0", "gemeinde": "gde-ruswil", "etappe": 0, "name": "Ruswil Ost – in der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["", ""], "akquisition": ["", ""], "bau": ["2026-01", "2026-12"], "bereit": ["2026-12", "2026-12"]}, "status": "bereit", "hinweis": "", "gebaeude": null}, {"id": "gde-ruswil|bz1", "gemeinde": "gde-ruswil", "etappe": 0, "name": "Ruswil West – in der Bauzone", "teile": ["bauzone|1"], "termine": {"planung": ["", ""], "akquisition": ["", ""], "bau": ["2026-01", "2026-12"], "bereit": ["2026-12", "2026-12"]}, "status": "bereit", "hinweis": "", "gebaeude": null}, {"id": "gde-ruswil|1", "gemeinde": "gde-ruswil", "etappe": 1, "name": "Bauetappe 1 – naheliegende Höfe und Häuser", "teile": ["etappe1"], "termine": {"planung": ["2026-01", "2026-06"], "akquisition": ["2026-07", "2026-12"], "bau": ["2027-01", "2027-12"], "bereit": ["2027-12", "2027-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-ruswil|2", "gemeinde": "gde-ruswil", "etappe": 2, "name": "Bauetappe 2 – ausserhalb der Bauzone", "teile": ["etappe2"], "termine": {"planung": ["2026-01", "2026-06"], "akquisition": ["2026-07", "2026-12"], "bau": ["2027-01", "2027-12"], "bereit": ["2027-12", "2027-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-fischbach|1", "gemeinde": "gde-fischbach", "etappe": 1, "name": "Bauetappe 1 – Bauzone und naheliegende Höfe", "teile": ["bauzone|0", "etappe1"], "termine": {"planung": ["2026-08", "2026-10"], "akquisition": ["2026-10", "2027-04"], "bau": ["2027-02", "2027-06"], "bereit": ["2027-07", "2027-07"]}, "status": "auto", "hinweis": "", "gebaeude": 128}, {"id": "gde-fischbach|2", "gemeinde": "gde-fischbach", "etappe": 2, "name": "Bauetappe 2 – ausserhalb der Bauzone", "teile": ["etappe2"], "termine": {"planung": ["2027-01", "2027-06"], "akquisition": ["2027-07", "2028-03"], "bau": ["2028-04", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-entlebuch|1", "gemeinde": "gde-entlebuch", "etappe": 1, "name": "Bauetappe 1 – Bauzone und naheliegende Höfe", "teile": ["bauzone|0", "etappe1"], "termine": {"planung": ["2026-04", "2026-06"], "akquisition": ["2026-07", "2026-12"], "bau": ["2027-01", "2027-12"], "bereit": ["2027-12", "2027-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-entlebuch|2", "gemeinde": "gde-entlebuch", "etappe": 2, "name": "Bauetappe 2 – ausserhalb der Bauzone", "teile": ["etappe2"], "termine": {"planung": ["2027-04", "2027-09"], "akquisition": ["2027-10", "2028-06"], "bau": ["2028-07", "2029-03"], "bereit": ["2029-03", "2029-03"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-hergiswil-bei-willisau|bz0", "gemeinde": "gde-hergiswil-bei-willisau", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-04", "2026-06"], "akquisition": ["2026-07", "2027-11"], "bau": ["2027-08", "2027-12"], "bereit": ["2027-12", "2028-03"]}, "status": "auto", "hinweis": "", "gebaeude": 229}, {"id": "gde-hergiswil-bei-willisau|a", "gemeinde": "gde-hergiswil-bei-willisau", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-04", "2027-09"], "akquisition": ["2027-10", "2028-06"], "bau": ["2028-07", "2028-12"], "bereit": ["2028-12", "2028-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-escholzmatt-marbach|bz0", "gemeinde": "gde-escholzmatt-marbach", "etappe": 1, "name": "Escholzmatt – in der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-07", "2026-09"], "akquisition": ["2026-12", "2027-03"], "bau": ["2027-04", "2028-03"], "bereit": ["2028-03", "2028-03"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-escholzmatt-marbach|a0", "gemeinde": "gde-escholzmatt-marbach", "etappe": 2, "name": "Escholzmatt – ausserhalb der Bauzone", "teile": ["etappe1@b0", "etappe2@b0"], "termine": {"planung": ["2027-01", "2027-03"], "akquisition": ["2027-04", "2027-09"], "bau": ["2027-10", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-escholzmatt-marbach|bz1", "gemeinde": "gde-escholzmatt-marbach", "etappe": 1, "name": "Marbach – in der Bauzone", "teile": ["bauzone|1"], "termine": {"planung": ["2026-10", "2026-12"], "akquisition": ["2027-01", "2027-06"], "bau": ["2027-07", "2028-06"], "bereit": ["2028-06", "2028-06"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-escholzmatt-marbach|a1", "gemeinde": "gde-escholzmatt-marbach", "etappe": 2, "name": "Marbach – ausserhalb der Bauzone", "teile": ["etappe1@b1", "etappe2@b1"], "termine": {"planung": ["2027-01", "2027-03"], "akquisition": ["2027-04", "2027-09"], "bau": ["2027-10", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-romoos|bz0", "gemeinde": "gde-romoos", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-10", "2026-12"], "akquisition": ["2026-12", "2027-04"], "bau": ["2027-04", "2027-05"], "bereit": ["2027-06", "2027-06"]}, "status": "auto", "hinweis": "", "gebaeude": 51}, {"id": "gde-romoos|a", "gemeinde": "gde-romoos", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-04", "2027-09"], "akquisition": ["2027-10", "2028-03"], "bau": ["2028-04", "2028-12"], "bereit": ["2028-12", "2028-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-menznau|bz0", "gemeinde": "gde-menznau", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-10", "2027-03"], "akquisition": ["2027-04", "2027-09"], "bau": ["2027-10", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-menznau|a", "gemeinde": "gde-menznau", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-04", "2027-09"], "akquisition": ["2027-10", "2028-06"], "bau": ["2028-07", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-fluhli|bz0", "gemeinde": "gde-fluhli", "etappe": 1, "name": "Flühli – in der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-10", "2026-12"], "akquisition": ["2027-01", "2027-06"], "bau": ["2027-07", "2028-06"], "bereit": ["2028-06", "2028-06"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-fluhli|bz1", "gemeinde": "gde-fluhli", "etappe": 1, "name": "Sörenberg – in der Bauzone", "teile": ["bauzone|1"], "termine": {"planung": ["2026-10", "2026-12"], "akquisition": ["2027-01", "2027-06"], "bau": ["2027-07", "2028-06"], "bereit": ["2028-06", "2028-06"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-fluhli|a", "gemeinde": "gde-fluhli", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-07", "2027-12"], "akquisition": ["2028-01", "2028-12"], "bau": ["2029-01", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-hasle-lu|bz0", "gemeinde": "gde-hasle-lu", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-04", "2026-06"], "akquisition": ["2026-07", "2027-10"], "bau": ["2027-07", "2027-11"], "bereit": ["2027-11", "2028-02"]}, "status": "auto", "hinweis": "", "gebaeude": 271}, {"id": "gde-hasle-lu|a", "gemeinde": "gde-hasle-lu", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-07", "2027-12"], "akquisition": ["2028-01", "2028-06"], "bau": ["2028-07", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-schupfheim|bz0", "gemeinde": "gde-schupfheim", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2026-11", "2026-11"], "akquisition": ["2026-12", "2027-09"], "bau": ["2027-10", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-schupfheim|a", "gemeinde": "gde-schupfheim", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-03", "2027-03"], "akquisition": ["2027-04", "2028-12"], "bau": ["2029-01", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-wolhusen|bz0", "gemeinde": "gde-wolhusen", "etappe": 0, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["", ""], "akquisition": ["", ""], "bau": ["", ""], "bereit": ["", ""]}, "status": "bereit", "hinweis": "", "gebaeude": null}, {"id": "gde-wolhusen|a", "gemeinde": "gde-wolhusen", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-01", "2027-06"], "akquisition": ["2027-07", "2028-03"], "bau": ["2028-04", "2028-09"], "bereit": ["2028-09", "2028-09"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-grossdietwil|bz0", "gemeinde": "gde-grossdietwil", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2027-07", "2027-09"], "akquisition": ["2027-10", "2028-06"], "bau": ["2028-07", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-grossdietwil|a", "gemeinde": "gde-grossdietwil", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2027-07", "2027-12"], "akquisition": ["2028-01", "2028-12"], "bau": ["2029-01", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "", "gebaeude": null}, {"id": "gde-pfaffnau|bz0", "gemeinde": "gde-pfaffnau", "etappe": 1, "name": "In der Bauzone", "teile": ["bauzone|0"], "termine": {"planung": ["2028-04", "2028-06"], "akquisition": ["2028-07", "2028-12"], "bau": ["2029-01", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "Pfaffnau wird als letzte Gemeinde erschlossen.", "gebaeude": null}, {"id": "gde-pfaffnau|a", "gemeinde": "gde-pfaffnau", "etappe": 2, "name": "Ausserhalb der Bauzone", "teile": ["etappe1", "etappe2"], "termine": {"planung": ["2028-01", "2028-06"], "akquisition": ["2028-07", "2028-12"], "bau": ["2029-01", "2029-12"], "bereit": ["2029-12", "2029-12"]}, "status": "auto", "hinweis": "Pfaffnau wird als letzte Gemeinde erschlossen.", "gebaeude": null}]};
+const DATEN_BASIS = "";
+let DATA = EINGEBAUT;
+let TR = EINGEBAUT_TERMINE || {stand:'', gebiete:{}};
+// Gepflegte Dateien nachladen (status.json von Hand, termine.json wöchentlich);
+// schlägt das fehl, bleibt der eingebaute Stand – die Seite bricht nie.
+const DATEN_BEREIT = (async()=>{
+  const q = DATEN_BASIS || '';
+  try{ const r = await fetch(q+'termine.json',{cache:'no-store'});
+    if(r.ok){ const j = await r.json(); if(j && j.gebiete) TR = j; } }catch(e){}
+  try{ const r = await fetch(q+'status.json',{cache:'no-store'});
+    if(r.ok){ const s = await r.json();
+      if(s && Array.isArray(s.gemeinden) && s.gemeinden.length)
+        DATA = {stand:s.stand||EINGEBAUT.stand, schritte:EINGEBAUT.schritte, etappen:EINGEBAUT.etappen,
+                gemeinden:s.gemeinden, namen:EINGEBAUT.namen, erklaerung:EINGEBAUT.erklaerung}; } }catch(e){}
+})();
+
+function start(){ const s=document.getElementById('stand'); if(s) s.textContent=''; }
+
+if(window.parent !== window){
+  const senden = () => window.parent.postMessage(
+    {typ:'prioris-hoehe', seite:document.title, hoehe:document.documentElement.scrollHeight}, '*');
+  new ResizeObserver(senden).observe(document.body);
+  window.addEventListener('load', senden); setTimeout(senden, 400);
+}
+
+
+// ---------------- Adressabfrage ----------------
+const ADR = {k: {"bund": true, "links": {"swisscom_checker": "https://www.swisscom.ch/de/privatkunden/checker.html", "basisvertrag": "https://www.prioris.com/", "kontakt_mail": "info@prioris.com", "kontakt_telefon": "", "hinweis": "basisvertrag = Seite, auf der der Basisvertrag bestellt werden kann. kontakt_mail wird für den Knopf «Benachrichtigen Sie mich» verwendet."}, "log": ""}, bund: null, liste: null, egid: {}, bz: null, akt: -1, timer: null, lauf: 0, treffer: []};
+const BFS = {};  // bfs -> gemeinde-id
+const adrNorm = t => String(t||'').toLowerCase()
+  .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[éèê]/g,'e').replace(/[àâ]/g,'a').replace(/ß/g,'ss')
+  .replace(/strasse/g,'str').replace(/str\./g,'str').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const adrEsc = t => String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const Q = (typeof DATEN_BASIS!=='undefined' && DATEN_BASIS) ? DATEN_BASIS : '';
+
+function adrTrack(name, p){
+  try{ if(typeof gtag==='function') gtag('event', name, p||{}); }catch(e){}
+  try{ if(ADR.k.log){ const b=new Blob([JSON.stringify(Object.assign({t:new Date().toISOString(),ereignis:name,seite:MODUS},p||{}))],{type:'application/json'});
+    navigator.sendBeacon(ADR.k.log, b); } }catch(e){}
+}
+
+async function adrLaden(){
+  if(ADR.liste) return ADR.liste;
+  const ix = await (await fetch(Q+'adressen/index.json',{cache:'no-store'})).json();
+  const alle = [];
+  await Promise.all(ix.gemeinden.map(async g=>{
+    BFS[g.bfs] = g.id;
+    try{
+      const d = await (await fetch(Q+g.datei,{cache:'no-store'})).json();
+      d.a.forEach(r=>{
+        const label = (r[0]+(r[1]?' '+r[1]:''))+', '+(r[2]||'')+' '+r[3];
+        const e = {label, strasse:r[0], nr:r[1], plz:String(r[2]||''), ort:r[3], egid:r[4], code:r[5],
+                   gid:g.id, gname:g.name, quelle:'liste',
+                   txt:adrNorm(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+g.name)};
+        alle.push(e); ADR.egid[e.egid] = e;
+      });
+    }catch(err){}
+  }));
+  ADR.liste = alle;
+  return alle;
+}
+
+function adrSuche(q){
+  const tok = adrNorm(q).split(' ').filter(Boolean);
+  if(!tok.length) return [];
+  const aus = [];
+  for(const e of ADR.liste){
+    const w = e.txt.split(' ');
+    let ok = true, score = 0;
+    for(const t of tok){
+      const num = /^\d+$/.test(t);
+      let hit = false;
+      if(num){
+        if(adrNorm(e.nr)===t){ hit=true; score+=4; }
+        else if(t.length>=2 && e.plz.startsWith(t)){ hit=true; score+=1; }
+        else if(w.some(x=>x===t)){ hit=true; }
+        else if(t.length>=1 && adrNorm(e.nr).startsWith(t)){ hit=true; }
+      } else {
+        if(w.some(x=>x.startsWith(t))) { hit=true; if(e.txt.startsWith(t)) score+=3; }
+      }
+      if(!hit){ ok=false; break; }
+    }
+    if(ok){ aus.push([score,e]); }
+  }
+  aus.sort((a,b)=> b[0]-a[0] || a[1].label.localeCompare(b[1].label,'de'));
+  return aus.slice(0,8).map(x=>x[1]);
+}
+
+// --- Adresssuche des Bundes (api3.geo.admin.ch), nur für Adressen ausserhalb der eigenen Liste
+async function adrBund(q){
+  if(!ADR.k.bund) return [];
+  const u = 'https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&origins=address&sr=2056&limit=20&searchText='+encodeURIComponent(q);
+  let j; try{ j = await (await fetch(u)).json(); }catch(e){ return []; }
+  const aus = [];
+  for(const r of (j.results||[])){
+    const a = r.attrs||{}; const det = String(a.detail||'');
+    const nums = det.match(/\b\d{4}\b/g)||[]; const bfs = nums.length ? +nums[nums.length-1] : 0;
+    const gid = BFS[bfs]; if(!gid) continue;
+    const egid = parseInt(String(a.featureId||'').split('_')[0])||0;
+    if(egid && ADR.egid[egid]) continue;   // steht schon in der eigenen Liste
+    const E = Math.max(+a.x||0, +a.y||0), N = Math.min(+a.x||0, +a.y||0);
+    const label = String(a.label||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    const m = DATA.gemeinden.find(x=>x.id===gid);
+    aus.push({label, egid, gid, gname: m?m.name:'', e:E, n:N, quelle:'bund', code:null});
+  }
+  return aus.slice(0,6);
+}
+async function adrBauzonen(){
+  if(ADR.bz) return ADR.bz;
+  try{ ADR.bz = await (await fetch(Q+'bauzonen.json')).json(); }catch(e){ ADR.bz = {}; }
+  return ADR.bz;
+}
+function inRing(x,y,ring){ let inside=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+  if((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) inside=!inside; } return inside; }
+async function adrZuordnen(e){
+  if(e.code) return e;
+  const bz = await adrBauzonen();
+  for(const k in bz){ for(const r of bz[k].rings){ if(inRing(e.e,e.n,r)){
+    const m = k.match(/^(gde-.+)-bz(\d+)$/); if(m){ e.gid = m[1]; e.code = 'b'+m[2]; const g=DATA.gemeinden.find(x=>x.id===e.gid); e.gname=g?g.name:e.gname; }
+    return e; } } }
+  e.code = '?';
+  return e;
+}
+
+// --- Vorschlagsliste
+const adrIn = () => document.getElementById('adr-in');
+const adrUl = () => document.getElementById('adr-liste');
+function adrListe(items, hinweis){
+  const ul = adrUl(); ADR.treffer = items; ADR.akt = -1;
+  if(!items.length && !hinweis){ ul.hidden = true; ul.innerHTML=''; return; }
+  ul.innerHTML = items.map((e,i)=>'<div role="option" data-i="'+i+'">'+adrEsc(e.label)+
+      '<small>'+adrEsc(e.gname)+(e.quelle==='bund'?' · Adressverzeichnis des Bundes':'')+'</small></div>').join('') +
+    (hinweis ? '<div class="info">'+adrEsc(hinweis)+'</div>' : '');
+  ul.hidden = false;
+  ul.querySelectorAll('div[data-i]').forEach(d=>{ d.onmousedown = ev => { ev.preventDefault(); adrWahl(items[+d.dataset.i]); }; });
+}
+function adrMarkAkt(){ adrUl().querySelectorAll('div[data-i]').forEach((d,i)=>d.classList.toggle('akt', i===ADR.akt)); }
+
+async function adrTippen(){
+  const q = adrIn().value.trim();
+  const lauf = ++ADR.lauf;
+  if(q.length < 2){ adrListe([]); return; }
+  await adrLaden(); if(lauf!==ADR.lauf) return;
+  let items = adrSuche(q);
+  let hinweis = '';
+  if(items.length < 3 && q.length >= 4 && ADR.k.bund){
+    adrListe(items, items.length ? '' : 'Suche im Adressverzeichnis des Bundes …');
+    const b = await adrBund(q); if(lauf!==ADR.lauf) return;
+    items = items.concat(b);
+  }
+  if(!items.length) hinweis = 'Keine Adresse gefunden. Tipp: Strasse und Hausnummer eingeben, z. B. «Dorfstrasse 5».';
+  adrListe(items, hinweis);
+}
+
+async function adrWahl(e){
+  adrListe([]); adrIn().value = e.label;
+  if(e.quelle==='bund') await adrZuordnen(e);
+  adrZeigen(e);
+}
+
+// --- Resultat
+function adrGebiet(e){
+  const m = DATA.gemeinden.find(x=>x.id===e.gid); if(!m) return null;
+  let zone, teil, bzi = 0, g = null;
+  const code = String(e.code||'?').split('@')[0];
+  if(code[0]==='b'){ zone='bauzone'; teil='bauzone'; bzi = parseInt(code.slice(1))||0;
+    const bzs = m.gebiete.filter(x=>x.zone==='bauzone'); g = bzs[bzi] || bzs[0]; if(!bzs[bzi]) bzi = 0; }
+  else if(code==='1'||code==='2'){ zone='ausserhalb'; teil='etappe'+code; g = m.gebiete.find(x=>x.teil===teil); }
+  else { zone='ausserhalb'; teil='?'; }
+  return {m, zone, teil, bzi, g};
+}
+function adrPhase(zone, g){
+  const liste = DATA.schritte[zone], max = liste.length;
+  const ph = liste.find(s=>s.n===g.schritt) || liste[0];
+  const fertig = g.schritt >= max;
+  const naechst = fertig ? null : liste.find(s=>s.n===g.schritt+1);
+  return {liste, max, ph, fertig, naechst};
+}
+function adrTermin(m, zone, teil, bzi){
+  const k = m.id+'|'+zone+'|'+(teil==='bauzone' ? bzi : teil);
+  return (typeof TR!=='undefined' && TR && TR.gebiete) ? (TR.gebiete[k]||null) : null;
+}
+function adrStandBox(zone, g, m, teil, bzi, titel){
+  const p = adrPhase(zone, g), t = adrTermin(m, zone, teil, bzi);
+  return '<div class="zwei">'+
+    '<div class="box stand"><span class="et">'+(titel||'Aktueller Stand')+'</span><b>Phase '+g.schritt+' von '+p.max+': '+adrEsc(p.ph.kurz)+'</b>'+
+      '<span class="sub">'+adrEsc(p.ph.jetzt)+(g.seit?' – läuft seit '+adrEsc(g.seit):'')+'</span></div>'+
+    '<div class="box inb"><span class="et">Voraussichtliche Inbetriebnahme <i style="font-style:normal;text-transform:none;letter-spacing:0;font-weight:400">(noch sehr unsicher)</i></span>'+
+      '<b>'+adrEsc(t ? t.text : 'Für dieses Gebiet steht noch kein Termin fest.')+'</b>'+
+      (t ? '<span class="sub">'+adrEsc(t.quelle)+'</span>' : '')+'</div>'+
+    '</div>'+
+    '<div class="zwei">'+
+    '<div class="box naechst"><span class="et">Als Nächstes</span>'+
+      (p.fertig ? '<b>Fertig</b> – der Anschluss kann bestellt werden.'
+                : '<b>'+adrEsc(p.naechst.kurz)+'</b>'+(g.naechster_termin ? ' erwartet ab '+adrEsc(g.naechster_termin) : ' – Termin noch offen'))+'</div>'+
+    '<div class="box tun"><span class="et">Das können Sie jetzt tun</span>'+adrEsc(p.ph.tun)+'</div>'+
+    '</div>';
+}
+
+function adrZeigen(e, ohneTracking){
+  const box = document.getElementById('adr-resultat');
+  const r = adrGebiet(e);
+  if(!r){ box.innerHTML = '<div class="adr-res leer"><h3>Diese Adresse liegt ausserhalb der 13 PRIORIS-Gemeinden.</h3></div>'; return; }
+  const {m, zone, teil, bzi, g} = r;
+  const farbe = zone==='bauzone' ? 'rot' : 'orange';
+  const L = ADR.k.links||{};
+  const seite = zone==='bauzone' ? 'bauzone.html' : 'ausserhalb-bauzone.html';
+  const params = '?gemeinde='+encodeURIComponent(m.id)+'&teil='+encodeURIComponent(teil)+'&bz='+bzi+'&adresse='+encodeURIComponent(e.label)+(e.egid?'&egid='+e.egid:'');
+  let titel, lead, mitte;
+  const ab = (typeof uebAbschnittFuer==='function' && PLANUNG.abschnitte.length) ? uebAbschnittFuer(m.id, e.code) : null;
+  if(ab && !Array.isArray(ab)){
+    const bzs = m.gebiete.filter(x=>x.zone==='bauzone');
+    if(zone==='bauzone'){ titel = 'In der Bauzone'+(bzs.length>1 && g ? ' – '+adrEsc(g.name) : '');
+      lead = 'Hier baut die Swisscom das Glasfasernetz auf eigene Rechnung. Sie brauchen den Swisscom FTTH-Erschliessungsvertrag, aber keinen PRIORIS-Basisvertrag.'; }
+    else if(teil==='?'){ titel = 'Ausserhalb der Bauzone';
+      lead = 'Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt. Zuerst der PRIORIS-Basisvertrag, danach der Swisscom FTTH-Erschliessungsvertrag.'; }
+    else { titel = 'Ausserhalb der Bauzone – '+(teil==='etappe1'?'Bauetappe 1':'Bauetappe 2');
+      lead = 'Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt. Zuerst der PRIORIS-Basisvertrag, danach der Swisscom FTTH-Erschliessungsvertrag. '+adrEsc(DATA.erklaerung[teil]||''); }
+    mitte = '<p class="adr-lead" style="margin:10px 0 0"><b>Bauabschnitt: '+adrEsc(ab.name)+'</b></p>'+uebAdrBalken(ab, zone);
+  } else if(ab && Array.isArray(ab) && ab.length){
+    titel = zone==='bauzone' ? 'In der Bauzone' : 'Ausserhalb der Bauzone';
+    lead = zone==='bauzone' ? 'Hier baut die Swisscom das Glasfasernetz auf eigene Rechnung. Sie brauchen den Swisscom FTTH-Erschliessungsvertrag, aber keinen PRIORIS-Basisvertrag.'
+         : 'Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt. Zuerst der PRIORIS-Basisvertrag, danach der Swisscom FTTH-Erschliessungsvertrag. Welcher Bauabschnitt für dieses Gebäude gilt, wird mit dem Detaildesign festgelegt – hier die Abschnitte Ihrer Gemeinde.';
+    mitte = '<div class="adr-etappen">'+ab.map(a=>'<div class="box"><span class="et">'+adrEsc(a.name)+'</span><b>'+PHASENTEXT[uebPhase(a)].name+'</b>'+
+      '<span class="sub">'+uebEnde(a).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()+'</span></div>').join('')+'</div>';
+  } else if(zone==='bauzone'){
+    const bzs = m.gebiete.filter(x=>x.zone==='bauzone');
+    titel = 'In der Bauzone'+(bzs.length>1 && g ? ' – '+adrEsc(g.name) : '');
+    lead = 'Hier baut die Swisscom das Glasfasernetz auf eigene Rechnung. Sie brauchen den Swisscom FTTH-Erschliessungsvertrag, aber keinen PRIORIS-Basisvertrag.';
+    mitte = g ? adrStandBox(zone, g, m, teil, bzi) : '';
+  } else if(teil==='?'){
+    titel = 'Ausserhalb der Bauzone';
+    lead = 'Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt. Zuerst der PRIORIS-Basisvertrag, danach der Swisscom FTTH-Erschliessungsvertrag. Gebaut wird in zwei Bauetappen – welche für dieses Gebäude gilt, wird mit dem Detaildesign festgelegt.';
+    mitte = '<div class="adr-etappen">'+['etappe1','etappe2'].map(tl=>{
+      const gg = m.gebiete.find(x=>x.teil===tl); if(!gg) return '';
+      const p = adrPhase('ausserhalb', gg), t = adrTermin(m, 'ausserhalb', tl, 0);
+      return '<div class="box"><span class="et">'+adrEsc(DATA.namen[tl]||tl)+'</span><b>Phase '+gg.schritt+' von '+p.max+': '+adrEsc(p.ph.kurz)+'</b>'+
+        '<span class="sub">Voraussichtliche Inbetriebnahme: '+adrEsc(t ? t.kurz : 'offen')+'</span></div>'; }).join('')+'</div>';
+  } else {
+    titel = 'Ausserhalb der Bauzone – '+(teil==='etappe1'?'Bauetappe 1':'Bauetappe 2');
+    lead = 'Hier kommt die Glasfaser, weil PRIORIS die Engpässe beseitigt. Zuerst der PRIORIS-Basisvertrag, danach der Swisscom FTTH-Erschliessungsvertrag. '+adrEsc(DATA.erklaerung[teil]||'');
+    mitte = g ? adrStandBox(zone, g, m, teil, bzi) : '';
+  }
+  const mail = L.kontakt_mail ? 'mailto:'+L.kontakt_mail+'?subject='+encodeURIComponent('Glasfaser: bitte informieren – '+e.label)+
+    '&body='+encodeURIComponent('Guten Tag\n\nBitte informieren Sie mich, wenn der Glasfaserausbau für diese Adresse beginnt:\n'+e.label+' ('+m.name+')\n\nName:\nTelefon:\n') : '';
+  const aktionen = [
+    '<a class="haupt" href="'+seite+params+'" data-ziel="detail">Ablauf und Stand im Detail →</a>',
+    zone==='bauzone' && L.swisscom_checker ? '<a href="'+adrEsc(L.swisscom_checker)+'" target="_blank" rel="noopener" data-ziel="swisscom">Verfügbarkeit bei der Swisscom prüfen</a>' : '',
+    zone!=='bauzone' && L.basisvertrag ? '<a href="'+adrEsc(L.basisvertrag)+'" data-ziel="basisvertrag">Basisvertrag bestellen</a>' : '',
+    mail ? '<a href="'+adrEsc(mail)+'" data-ziel="benachrichtigung">Benachrichtigen Sie mich</a>' : '',
+  ].filter(Boolean).join('');
+  box.innerHTML = '<div class="adr-res '+farbe+'"><span class="wo">Ihre Adresse</span>'+
+    '<div class="adr-adr">'+adrEsc(e.label)+' <span class="gde">· Gemeinde '+adrEsc(m.name)+'</span></div>'+
+    '<h3>'+titel+'</h3><p class="adr-lead">'+lead+'</p>'+mitte+
+    (typeof uebGemeindeInfo==='function' ? uebGemeindeInfo(m.id) : '')+
+    '<div class="adr-aktionen">'+aktionen+'</div>'+
+    '<p class="adr-klein">Zuordnung nach Planungsstand – massgebend sind der Zonenplan der Gemeinde und die Detailplanung. '+
+    'Termine sind Richtwerte der Swisscom, keine Zusage.'+(e.quelle==='bund'?' Adresse aus dem amtlichen Gebäudeadressverzeichnis.':'')+'</p></div>';
+  box.querySelectorAll('a[data-ziel]').forEach(a=>{
+    a.addEventListener('click', ev=>{
+      adrTrack('adresse_weiter', {ziel:a.dataset.ziel, gemeinde:m.name, gebiet:teil==='?'?'offen':teil});
+      if(a.dataset.ziel==='detail' && typeof MODUS!=='undefined' && MODUS===zone && typeof adrSeiteMarkieren==='function'){
+        ev.preventDefault(); history.replaceState(null,'',params); adrSeiteMarkieren(m, teil, bzi, e.label); }
+    });
+  });
+  if(!ohneTracking) adrTrack('adresse_gesucht', {gemeinde:m.name, gebiet:teil==='?'?'offen':teil, phase: g?g.schritt:0, quelle:e.quelle||'liste'});
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// --- Start: Feld verdrahten, Adresse aus der URL übernehmen
+function adrStart(){
+  const inp = adrIn(); if(!inp) return;
+  inp.addEventListener('input', ()=>{ clearTimeout(ADR.timer); ADR.timer = setTimeout(adrTippen, 220); });
+  inp.addEventListener('focus', ()=>{ adrLaden(); if(inp.value.trim().length>=2) adrTippen(); });
+  inp.addEventListener('blur', ()=>setTimeout(()=>adrListe([]), 150));
+  inp.addEventListener('keydown', ev=>{
+    const n = ADR.treffer.length;
+    if(ev.key==='ArrowDown' && n){ ev.preventDefault(); ADR.akt = (ADR.akt+1)%n; adrMarkAkt(); }
+    else if(ev.key==='ArrowUp' && n){ ev.preventDefault(); ADR.akt = (ADR.akt-1+n)%n; adrMarkAkt(); }
+    else if(ev.key==='Enter'){ ev.preventDefault(); if(n){ adrWahl(ADR.treffer[ADR.akt>=0?ADR.akt:0]); } else { adrTippen(); } }
+    else if(ev.key==='Escape'){ adrListe([]); }
+  });
+  document.getElementById('adr-los').onclick = async ()=>{ await adrTippen(); if(ADR.treffer.length===1) adrWahl(ADR.treffer[0]); else if(!ADR.treffer.length) adrTrack('adresse_ohne_treffer', {}); };
+  const u = new URLSearchParams(location.search);
+  const egid = parseInt(u.get('egid')||'0');
+  const adresse = u.get('adresse'), gid = u.get('gemeinde'), teil = u.get('teil');
+  if(egid){ adrLaden().then(()=>{ const e = ADR.egid[egid]; if(e){ inp.value = e.label; adrZeigen(e, true); } }); }
+  else if(adresse && gid && teil){
+    const code = teil==='bauzone' ? 'b'+(u.get('bz')||'0') : (teil==='etappe1'?'1':teil==='etappe2'?'2':'?')+(u.get('bz')?'@b'+u.get('bz'):'');
+    const m = DATA.gemeinden.find(x=>x.id===gid);
+    inp.value = adresse; adrZeigen({label:adresse, gid, gname:m?m.name:'', code, quelle:'url'}, true);
+  }
+}
+
+
+// ---------------- Übersicht: Bauphasen je Abschnitt ----------------
+let PLANUNG = (typeof EINGEBAUT_PLANUNG!=='undefined' && EINGEBAUT_PLANUNG) ? EINGEBAUT_PLANUNG : {stand:'', phasen:[], abschnitte:[]};
+const UEB_MON = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+const PHASENTEXT = {
+  planung:     {name:'Planung', jetzt:'Swisscom und PRIORIS planen das Netz; die Gebäudeliste für diesen Abschnitt wird festgelegt.',
+                tun_bz:'Nichts – Sie werden angeschrieben, sobald es losgeht.',
+                tun_au:'Basisvertrag abschliessen, falls noch nicht geschehen. Nur Gebäude mit Basisvertrag kommen in die Gebäudeliste.'},
+  akquisition: {name:'Akquisition', jetzt:'Sie erhalten den Informationsbrief; die Swisscom bzw. die Cablex vereinbart den Hausbesuch und schliesst den Erschliessungsvertrag ab.',
+                tun_bz:'Termin wahrnehmen und den Erschliessungsvertrag unterschreiben – ohne ihn wird das Haus nicht erschlossen.',
+                tun_au:'Termin wahrnehmen und den Erschliessungsvertrag unterschreiben. Der PRIORIS-Basisvertrag bleibt Voraussetzung.'},
+  bau:         {name:'Bau', jetzt:'Tiefbau und Netzbau bis ins Haus; Hauseintrittskasten und Anschlussdose werden montiert.',
+                tun_bz:'Zugang zum Haus ermöglichen, Zufahrt und Leitungswege freihalten.',
+                tun_au:'Zugang zum Haus ermöglichen, Zufahrt und Leitungswege freihalten.'},
+  bereit:      {name:'Anschluss bereit', jetzt:'Das Glasfasernetz ist in Betrieb.',
+                tun_bz:'Verfügbarkeit im Swisscom-Checker prüfen und das Abo beim Anbieter Ihrer Wahl bestellen.',
+                tun_au:'Verfügbarkeit im Swisscom-Checker prüfen und das Abo beim Anbieter Ihrer Wahl bestellen.'},
+  vor:         {name:'Noch nicht gestartet', jetzt:'Der Abschnitt ist eingeplant; die Arbeiten haben noch nicht begonnen.',
+                tun_bz:'Nichts – Sie werden angeschrieben, sobald es losgeht.',
+                tun_au:'Basisvertrag abschliessen, falls noch nicht geschehen – das ist die Voraussetzung für den Ausbau.'},
+  offen:       {name:'Termin offen', jetzt:'Für diesen Abschnitt steht noch kein Bauprogramm fest.',
+                tun_bz:'Nichts – sobald das Bauprogramm steht, erscheint es hier.',
+                tun_au:'Basisvertrag abschliessen, falls noch nicht geschehen – das ist die Voraussetzung für den Ausbau.'},
+};
+const uebHeute = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+function uebMonat(m, kurz){ if(!m) return ''; const j=m.slice(0,4), mo=+m.slice(5,7); return (kurz?UEB_MON[mo-1]:UEB_MON[mo-1])+' '+j; }
+function uebSpanne(von,bis){ if(!von&&!bis) return ''; if(!bis||bis===von) return uebMonat(von); if(!von) return 'bis '+uebMonat(bis); return uebMonat(von)+' – '+uebMonat(bis); }
+function uebIdx(m){ return (+m.slice(0,4))*12 + (+m.slice(5,7)) - 1; }   // Monatsindex
+function uebAchse(){  // gemeinsame Zeitachse: vom frühesten Termin bis zum spätesten + Rand
+  let lo = uebIdx(uebHeute())-6, hi = uebIdx(uebHeute())+30;
+  PLANUNG.abschnitte.forEach(a=>{ const t=a.termine||{}; [t.planung,t.akquisition,t.bau,t.bereit].forEach(p=>{
+    if(!p) return; p.forEach(m=>{ if(m){ lo=Math.min(lo,uebIdx(m)-2); hi=Math.max(hi,uebIdx(m)+4); } }); }); });
+  lo = Math.floor(lo/12)*12 + 6;  // Jahresmitte als linker Rand ist unauffällig
+  hi = (Math.floor((hi-1)/12)+1)*12 + 1;  // rechts bis Ende des Folgejahres: «Dez. 2029» liegt sichtbar vor der Jahreslinie 2030
+  return {lo, hi, breite: hi-lo};
+}
+function uebPhase(a){
+  if(a.status && a.status!=='auto') return a.status;
+  const t=a.termine||{}, m=uebHeute();
+  const v = k => (t[k]&&t[k][0]) ? t[k][0] : '';
+  if(v('bereit') && m>=v('bereit')) return 'bereit';
+  if(v('bau') && m>=v('bau')) return 'bau';
+  if(v('akquisition') && m>=v('akquisition')) return 'akquisition';
+  if(v('planung') && m>=v('planung')) return 'planung';
+  if(v('planung')||v('akquisition')||v('bau')) return 'vor';
+  if(v('bereit')) return 'planung';
+  return 'offen';
+}
+function uebBar(a, achse){
+  const t=a.termine||{}, ph=uebPhase(a);
+  const x = m => Math.max(0, Math.min(100, (uebIdx(m)-achse.lo)/achse.breite*100));
+  const seg = (k, von, bis) => (von&&bis&&bis>=von) ? '<i class="seg '+k+'" style="left:'+x(von).toFixed(2)+'%;width:'+Math.max(0.6,(x(bis)-x(von)+ (100/achse.breite))).toFixed(2)+'%"></i>' : '';
+  let s = '';
+  for(let j=Math.ceil(achse.lo/12); j*12<achse.lo+achse.breite; j++) s += '<i class="jahr" style="left:'+x(j+'-01').toFixed(2)+'%"></i>';
+  if(ph==='bereit' && !(t.bereit&&t.bereit[0])){ s += '<i class="seg bereit" style="left:0;width:100%"></i>'; }
+  else {
+    const p=t.planung||['',''], q=t.akquisition||['',''], b=t.bau||['',''], r=t.bereit||['',''];
+    if(!p[0] && !q[0] && !b[0] && r[0]){ // nur Endtermin bekannt: Planung läuft bis dahin
+      s += seg('offen', uebHeute()<r[0]?uebHeute():r[0], r[0]);
+    }
+    s += seg('planung', p[0], p[1]||q[0]||p[0]) + seg('akquisition', q[0], q[1]||b[0]||q[0]) + seg('bau', b[0], b[1]||r[0]||b[0]);
+    if(r[0]){ const ende = String(Math.floor((achse.lo+achse.breite-1)/12))+'-'+String((achse.lo+achse.breite-1)%12+1).padStart(2,'0');
+      s += seg('bereit', r[0], ende) + '<i class="marke" style="left:'+x(r[0]).toFixed(2)+'%"></i>'; }
+  }
+  s += '<i class="heute" style="left:'+x(uebHeute()).toFixed(2)+'%"></i>';
+  return '<div class="ab-bar">'+s+'</div>';
+}
+function uebEnde(a){
+  const ph=uebPhase(a), t=a.termine||{}, r=t.bereit||['',''];
+  const chip = '<span class="chip '+ph+'">'+PHASENTEXT[ph].name+'</span>';
+  if(ph==='bereit') return '<b>Anschluss bereit</b>in Betrieb<br>'+chip;
+  if(r[0]) return '<b>Anschluss bereit</b>ab '+uebMonat(r[0])+(r[1]&&r[1]!==r[0]?' bis '+uebMonat(r[1]):'')+'<br>'+chip;
+  return '<b>Anschluss bereit</b>Termin offen<br>'+chip;
+}
+function uebDetail(a, zone){
+  const t=a.termine||{}, ph=uebPhase(a);
+  const reihe=['planung','akquisition','bau','bereit']; const pos=reihe.indexOf(ph);
+  const phasen = reihe.map((k,i)=>{ const p=t[k]||['','']; const kl = ph==='bereit'||i<pos ? 'ok' : (i===pos?'nun':'');
+    return '<div class="'+kl+'"><b>'+PHASENTEXT[k].name+'</b><span>'+(uebSpanne(p[0],p[1])||'–')+'</span></div>'; }).join('');
+  const tx = PHASENTEXT[ph];
+  const tun = zone==='bauzone' ? tx.tun_bz : (zone==='ausserhalb' ? tx.tun_au : tx.tun_au);
+  const links = [];
+  const teile = a.teile||[];
+  if(teile.some(x=>x.startsWith('bauzone'))) links.push('<a href="bauzone.html?gemeinde='+encodeURIComponent(a.gemeinde)+'">Ablauf in der Bauzone →</a>');
+  if(teile.some(x=>x.startsWith('etappe'))) links.push('<a href="ausserhalb-bauzone.html?gemeinde='+encodeURIComponent(a.gemeinde)+'">Ablauf ausserhalb der Bauzone →</a>');
+  if(typeof ADR!=='undefined' && ADR.k && ADR.k.links && ADR.k.links.swisscom_checker) links.push('<a href="'+ADR.k.links.swisscom_checker+'" target="_blank" rel="noopener">Verfügbarkeit im Swisscom-Checker prüfen →</a>');
+  return '<div class="ab-phasen">'+phasen+'</div>'+
+    '<div class="ab-jetzt"><div class="box stand"><span class="et">Was jetzt läuft</span>'+tx.jetzt+'</div>'+
+    '<div class="box tun"><span class="et">Das können Sie tun</span>'+tun+'</div></div>'+
+    (a.hinweis ? '<div class="ab-hinweis">'+adrEsc(a.hinweis)+'</div>' : '')+
+    (a.gebaeude ? '<p class="ueb-klein">Bauprogramm der Cablex für '+a.gebaeude+' Gebäude in diesem Abschnitt.</p>' : '')+
+    '<div class="ab-links">'+links.join('')+'</div>';
+}
+function uebDatum(iso){ if(!iso) return ''; const d=new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'}); }
+function uebGemeindeInfo(gid){  // «Aktuelle Information» der Gemeinde (planung.json -> gemeinden)
+  const gi = (PLANUNG.gemeinden||{})[gid]; if(!gi || !gi.info) return '';
+  return '<div class="gde-info"><b>Aktuell:</b>'+adrEsc(gi.info).replace(/\n/g,'<br>')+(gi.stand?'<span class="stand">Information vom '+uebDatum(gi.stand)+'</span>':'')+'</div>';
+}
+function uebRender(){
+  const box = document.getElementById('uebersicht'); if(!box) return;
+  const achse = uebAchse();
+  const achseHtml = () => { let s=''; for(let j=Math.ceil(achse.lo/12); j*12<achse.lo+achse.breite; j++){ const xx=(uebIdx(j+'-07')-achse.lo)/achse.breite*100; if(xx>2&&xx<98) s+='<span style="left:'+xx.toFixed(2)+'%">'+j+'</span>'; } return s; };
+  const ax = document.getElementById('ueb-achse');
+  if(ax){ ax.innerHTML = achseHtml(); }
+  const gem = DATA.gemeinden.slice();
+  box.innerHTML = gem.map(m=>{
+    const abs = PLANUNG.abschnitte.filter(a=>a.gemeinde===m.id);
+    if(!abs.length) return '';
+    const offen = abs.filter(a=>uebPhase(a)!=='bereit');   // Dörfer in Betrieb zählen fürs Ziel nicht mehr
+    const von = offen.map(a=>(a.termine&&a.termine.bereit&&a.termine.bereit[0])||'').filter(Boolean).sort();
+    const bis = offen.map(a=>{ const r=(a.termine||{}).bereit||['','']; return r[1]||r[0]||''; }).filter(Boolean).sort();
+    const alleBereit = !offen.length;
+    const ziel = alleBereit ? 'Glasfaser in Betrieb' : (von.length ? 'Anschluss bereit ab '+uebMonat(von[0])+(bis[bis.length-1]!==von[0]?' bis '+uebMonat(bis[bis.length-1]):'') : 'Termine in Planung');
+    return '<section class="gde-block" id="ueb-'+m.id+'"><div class="gde-kopf"><h3>'+adrEsc(m.name)+'</h3><span class="gde-ziel">'+ziel+'</span></div>'+
+      uebGemeindeInfo(m.id)+
+      '<div class="ab-row achse-row" aria-hidden="true"><div></div><div class="ueb-achse">'+achseHtml()+'</div><div></div></div>'+
+      abs.map(a=>'<div class="ab-row" tabindex="0" role="button" aria-expanded="false" data-id="'+adrEsc(a.id)+'">'+
+        '<div class="ab-name">'+adrEsc(a.name)+'</div>'+uebBar(a,achse)+'<div class="ab-ende">'+uebEnde(a)+'</div>'+
+        '<div class="ab-detail">'+uebDetail(a, (a.teile||[]).some(x=>x.startsWith('bauzone')) && !(a.teile||[]).some(x=>x.startsWith('etappe')) ? 'bauzone' : 'ausserhalb')+'</div></div>').join('')+
+      '</section>';
+  }).join('');
+  box.querySelectorAll('.ab-row:not(.achse-row)').forEach(r=>{
+    const toggle = ev => { if(ev.target.closest('a')) return; const auf=!r.classList.contains('offen'); r.classList.toggle('offen',auf); r.setAttribute('aria-expanded',auf?'true':'false');
+      if(auf) adrTrack('abschnitt_geoeffnet', {abschnitt:r.dataset.id}); };
+    r.addEventListener('click', toggle);
+    r.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(ev); } });
+  });
+  const st = document.getElementById('ueb-stand');
+  if(st) st.textContent = 'Geplante Termine nach dem Bauprogramm von Cablex und Swisscom (Stand '+(PLANUNG.stand?new Date(PLANUNG.stand).toLocaleDateString('de-CH',{day:'2-digit',month:'long',year:'numeric'}):'–')+'). Verschiebungen sind möglich; massgebend für Ihre Adresse ist der Verfügbarkeits-Checker der Swisscom.';
+  // Gemeinde aus der Adresse/URL aufklappen
+  const u = new URLSearchParams(location.search); const g=u.get('gemeinde');
+  if(g){ const el=document.getElementById('ueb-'+g); if(el){ const first=el.querySelector('.ab-row:not(.achse-row)'); if(first){ first.classList.add('offen'); } el.scrollIntoView({behavior:'smooth',block:'start'}); } }
+}
+// Abschnitt zu einer Adresse (Gebietscode aus der Adressliste) finden
+function uebAbschnittFuer(gid, code){
+  const abs = PLANUNG.abschnitte.filter(a=>a.gemeinde===gid);
+  if(!abs.length) return null;
+  const c = String(code||'?');
+  if(c==='?') return abs;
+  let teil, bz = null;
+  if(c[0]==='b'){ teil='bauzone|'+(parseInt(c.slice(1))||0); }
+  else { teil='etappe'+c[0]; const m=c.match(/@b(\d+)/); if(m) bz='bauzone|'+m[1]; }
+  const want = bz ? teil+'@'+bz.replace('bauzone|','b') : '';
+  let kand = want ? abs.filter(a=>(a.teile||[]).includes(want)) : [];
+  if(!kand.length) kand = abs.filter(a=>(a.teile||[]).includes(teil));
+  return kand.length ? kand[0] : abs;
+}
+function uebAdrBalken(a, zone){
+  const achse = uebAchse();
+  let ax=''; for(let j=Math.ceil(achse.lo/12); j*12<achse.lo+achse.breite; j++){ const xx=(uebIdx(j+'-07')-achse.lo)/achse.breite*100; if(xx>2&&xx<98) ax+='<span style="left:'+xx.toFixed(2)+'%">'+j+'</span>'; }
+  return '<div class="adr-balken"><div class="achse">'+ax+'</div>'+uebBar(a,achse)+'<div class="ab-ende">'+uebEnde(a)+'</div></div>'+uebDetail(a, zone);
+}
+const PLANUNG_BEREIT = (async()=>{ try{ const r=await fetch((typeof DATEN_BASIS!=='undefined'&&DATEN_BASIS?DATEN_BASIS:'')+'planung.json',{cache:'no-store'});
+  if(r.ok){ const j=await r.json(); if(j && Array.isArray(j.abschnitte)) PLANUNG=j; } }catch(e){} })();
+
+Promise.all([DATEN_BEREIT, PLANUNG_BEREIT]).then(()=>{ if(typeof start==='function') start(); uebRender(); adrStart(); });
+</script>
+</body>
+</html>

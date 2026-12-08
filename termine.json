@@ -1,0 +1,257 @@
+{
+ "stand": "2026-12-07",
+ "gebiete": {
+  "gde-ruswil|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-ruswil|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fischbach|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-entlebuch|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2026.",
+   "kurz": "Dezember 2026",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-entlebuch|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Oktober 2027.",
+   "kurz": "Oktober 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-entlebuch|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-hergiswil-bei-willisau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hergiswil-bei-willisau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2027 bis März 2028.",
+   "kurz": "Dezember 2027 bis März 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hergiswil-bei-willisau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Dezember 2027.",
+   "kurz": "Dezember 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Februar 2028 bis Mai 2028.",
+   "kurz": "Februar 2028 bis Mai 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-escholzmatt-marbach|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Oktober 2028.",
+   "kurz": "Oktober 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Oktober 2028.",
+   "kurz": "Oktober 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-escholzmatt-marbach|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Gebaut – ein Glasfaser-Abo ist aber wegen einer Verfügung der Wettbewerbskommission noch gesperrt.",
+   "kurz": "gebaut, gesperrt",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 5 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-romoos|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-menznau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-menznau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-menznau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-fluhli|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich September 2027 bis Dezember 2027.",
+   "kurz": "September 2027 bis Dezember 2027",
+   "quelle": "Stichprobe von 4 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fluhli|bauzone|1": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich März 2028 bis Juni 2028.",
+   "kurz": "März 2028 bis Juni 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-fluhli|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027.",
+   "kurz": "November 2027",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-fluhli|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-hasle-lu|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 3 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hasle-lu|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich November 2027 bis Februar 2028.",
+   "kurz": "November 2027 bis Februar 2028",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-hasle-lu|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-schupfheim|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-schupfheim|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2028.",
+   "kurz": "Dezember 2028",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-schupfheim|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-wolhusen|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Glasfaser ist da. Sie können bei einem Anbieter ein Abo bestellen.",
+   "kurz": "vorhanden",
+   "quelle": "Stichprobe von 3 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-wolhusen|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-wolhusen|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-grossdietwil|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-grossdietwil|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Voraussichtlich Dezember 2029.",
+   "kurz": "Dezember 2029",
+   "quelle": "Richtwert aus der laufenden Ausbauplanung – noch nicht verbindlich."
+  },
+  "gde-grossdietwil|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Voraussichtlich Juni 2027 bis September 2027.",
+   "kurz": "Juni 2027 bis September 2027",
+   "quelle": "Stichprobe von 6 Adressen im Verfügbarkeits-Checker der Swisscom, abgefragt am 7.12.2026. Für Ihre Adresse kann es abweichen."
+  },
+  "gde-pfaffnau|bauzone|0": {
+   "teil": "bauzone",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-pfaffnau|ausserhalb|etappe1": {
+   "teil": "etappe1",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  },
+  "gde-pfaffnau|ausserhalb|etappe2": {
+   "teil": "etappe2",
+   "text": "Für dieses Gebiet steht noch kein Termin fest.",
+   "kurz": "offen",
+   "quelle": "Sobald die Planung steht, erscheint hier ein Zeitraum."
+  }
+ }
+}

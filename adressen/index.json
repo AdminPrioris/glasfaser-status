@@ -1,0 +1,180 @@
+{
+ "stand": "2026-09-17",
+ "gemeinden": [
+  {
+   "id": "gde-ruswil",
+   "name": "Ruswil",
+   "bfs": 1098,
+   "datei": "adressen/gde-ruswil.json",
+   "n": 1649,
+   "plz": [
+    6016,
+    6017,
+    6018,
+    6019,
+    6105,
+    6106,
+    6110,
+    6206,
+    6207
+   ]
+  },
+  {
+   "id": "gde-fischbach",
+   "name": "Fischbach",
+   "bfs": 1129,
+   "datei": "adressen/gde-fischbach.json",
+   "n": 343,
+   "plz": [
+    6145,
+    6152
+   ]
+  },
+  {
+   "id": "gde-entlebuch",
+   "name": "Entlebuch",
+   "bfs": 1002,
+   "datei": "adressen/gde-entlebuch.json",
+   "n": 1397,
+   "plz": [
+    6105,
+    6110,
+    6162,
+    6163,
+    6166,
+    6170
+   ]
+  },
+  {
+   "id": "gde-hergiswil-bei-willisau",
+   "name": "Hergiswil bei Willisau",
+   "bfs": 1132,
+   "datei": "adressen/gde-hergiswil-bei-willisau.json",
+   "n": 1077,
+   "plz": [
+    6125,
+    6130,
+    6132,
+    6133,
+    6156
+   ]
+  },
+  {
+   "id": "gde-escholzmatt-marbach",
+   "name": "Escholzmatt-Marbach",
+   "bfs": 1010,
+   "datei": "adressen/gde-escholzmatt-marbach.json",
+   "n": 2449,
+   "plz": [
+    3555,
+    6170,
+    6173,
+    6182,
+    6192,
+    6196,
+    6197
+   ]
+  },
+  {
+   "id": "gde-romoos",
+   "name": "Romoos",
+   "bfs": 1007,
+   "datei": "adressen/gde-romoos.json",
+   "n": 601,
+   "plz": [
+    6110,
+    6113,
+    6166,
+    6167,
+    6170
+   ]
+  },
+  {
+   "id": "gde-menznau",
+   "name": "Menznau",
+   "bfs": 1136,
+   "datei": "adressen/gde-menznau.json",
+   "n": 873,
+   "plz": [
+    6110,
+    6122,
+    6123,
+    6125,
+    6130
+   ]
+  },
+  {
+   "id": "gde-fluhli",
+   "name": "Flühli",
+   "bfs": 1004,
+   "datei": "adressen/gde-fluhli.json",
+   "n": 1158,
+   "plz": [
+    6170,
+    6173,
+    6174,
+    6192,
+    6197
+   ]
+  },
+  {
+   "id": "gde-hasle-lu",
+   "name": "Hasle (LU)",
+   "bfs": 1005,
+   "datei": "adressen/gde-hasle-lu.json",
+   "n": 791,
+   "plz": [
+    6162,
+    6166,
+    6170
+   ]
+  },
+  {
+   "id": "gde-schupfheim",
+   "name": "Schüpfheim",
+   "bfs": 1008,
+   "datei": "adressen/gde-schupfheim.json",
+   "n": 1230,
+   "plz": [
+    6170
+   ]
+  },
+  {
+   "id": "gde-wolhusen",
+   "name": "Wolhusen",
+   "bfs": 1107,
+   "datei": "adressen/gde-wolhusen.json",
+   "n": 133,
+   "plz": [
+    6110,
+    6114
+   ]
+  },
+  {
+   "id": "gde-grossdietwil",
+   "name": "Grossdietwil",
+   "bfs": 1131,
+   "datei": "adressen/gde-grossdietwil.json",
+   "n": 295,
+   "plz": [
+    6145,
+    6146,
+    6147,
+    6245
+   ]
+  },
+  {
+   "id": "gde-pfaffnau",
+   "name": "Pfaffnau",
+   "bfs": 1139,
+   "datei": "adressen/gde-pfaffnau.json",
+   "n": 550,
+   "plz": [
+    4915,
+    6147,
+    6264,
+    6265
+   ]
+  }
+ ]
+}

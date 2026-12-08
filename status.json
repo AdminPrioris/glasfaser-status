@@ -1,0 +1,561 @@
+{
+  "stand": "2026-09-17",
+  "gemeinden": [
+    {
+      "bfs": 1098,
+      "name": "Ruswil",
+      "id": "gde-ruswil",
+      "ziel": "2027",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Ruswil Ost",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2654200,
+            1214600
+          ],
+          "schritt": 9,
+          "seit": "2026-06",
+          "naechster_termin": "2026-Q4"
+        },
+        {
+          "name": "Ruswil West",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2651700,
+            1214400
+          ],
+          "schritt": 5,
+          "seit": "2026-05",
+          "naechster_termin": "2026-Q4"
+        },
+        {
+          "name": "Ruswil, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 10,
+          "seit": "2026-06",
+          "naechster_termin": "2026-Q4"
+        },
+        {
+          "name": "Ruswil, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 8,
+          "seit": "2026-06",
+          "naechster_termin": "2027-Q4"
+        }
+      ]
+    },
+    {
+      "bfs": 1129,
+      "name": "Fischbach",
+      "id": "gde-fischbach",
+      "ziel": "2027",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Fischbach",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2635403,
+            1222156
+          ],
+          "schritt": 9,
+          "seit": "2026-06",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Fischbach, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 8,
+          "seit": "2026-05",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Fischbach, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 6,
+          "seit": "2026-05",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1002,
+      "name": "Entlebuch",
+      "id": "gde-entlebuch",
+      "ziel": "2028",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Entlebuch",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2652839,
+            1201649
+          ],
+          "schritt": 4,
+          "seit": "2026-04",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Entlebuch, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 6,
+          "seit": "2026-03",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Entlebuch, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 4,
+          "seit": "2026-03",
+          "naechster_termin": "2028-Q4"
+        }
+      ]
+    },
+    {
+      "bfs": 1132,
+      "name": "Hergiswil bei Willisau",
+      "id": "gde-hergiswil-bei-willisau",
+      "ziel": "2028",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Hergiswil",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2639417,
+            1211448
+          ],
+          "schritt": 4,
+          "seit": "2026-04",
+          "naechster_termin": "2026-Q4"
+        },
+        {
+          "name": "Hergiswil bei Willisau, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 6,
+          "seit": "2026-03",
+          "naechster_termin": "2026-Q4"
+        },
+        {
+          "name": "Hergiswil bei Willisau, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 4,
+          "seit": "2026-03",
+          "naechster_termin": "2027-Q4"
+        }
+      ]
+    },
+    {
+      "bfs": 1010,
+      "name": "Escholzmatt-Marbach",
+      "id": "gde-escholzmatt-marbach",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Escholzmatt",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2636507,
+            1193389
+          ],
+          "schritt": 2,
+          "seit": "2026-07",
+          "naechster_termin": "2028-Q3"
+        },
+        {
+          "name": "Marbach",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2635153,
+            1189370
+          ],
+          "schritt": 2,
+          "seit": "2026-07",
+          "naechster_termin": "2028-Q4"
+        },
+        {
+          "name": "Escholzmatt-Marbach, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 3,
+          "seit": "2026-06",
+          "naechster_termin": "2028-Q4"
+        },
+        {
+          "name": "Escholzmatt-Marbach, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-06",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1007,
+      "name": "Romoos",
+      "id": "gde-romoos",
+      "ziel": "2028",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Romoos",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2642329,
+            1205933
+          ],
+          "schritt": 1,
+          "seit": "2026-06",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Romoos, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 3,
+          "seit": "2026-06",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Romoos, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-06",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1136,
+      "name": "Menznau",
+      "id": "gde-menznau",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Menznau",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2645455,
+            1212998
+          ],
+          "schritt": 1,
+          "seit": "2026-07",
+          "naechster_termin": "2029-Q4"
+        },
+        {
+          "name": "Menznau, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 3,
+          "seit": "2026-07",
+          "naechster_termin": "2029-Q4"
+        },
+        {
+          "name": "Menznau, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-07",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1004,
+      "name": "Flühli",
+      "id": "gde-fluhli",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Flühli",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2643764,
+            1188616
+          ],
+          "schritt": 1,
+          "seit": "2026-07",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Sörenberg",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2645250,
+            1186149
+          ],
+          "schritt": 1,
+          "seit": "2026-07",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Flühli, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 3,
+          "seit": "2026-07",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Flühli, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-07",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1005,
+      "name": "Hasle (LU)",
+      "id": "gde-hasle-lu",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Hasle",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2649482,
+            1199792
+          ],
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Hasle (LU), Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2027-Q4"
+        },
+        {
+          "name": "Hasle (LU), Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1008,
+      "name": "Schüpfheim",
+      "id": "gde-schupfheim",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Schüpfheim",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2643191,
+            1199497
+          ],
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2028-Q4"
+        },
+        {
+          "name": "Schüpfheim, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2028-Q4"
+        },
+        {
+          "name": "Schüpfheim, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1107,
+      "name": "Wolhusen",
+      "id": "gde-wolhusen",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Wolhusen",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2646335,
+            1211801
+          ],
+          "schritt": 11,
+          "seit": "2024-01",
+          "naechster_termin": ""
+        },
+        {
+          "name": "Wolhusen, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Wolhusen, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1131,
+      "name": "Grossdietwil",
+      "id": "gde-grossdietwil",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Grossdietwil",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2635538,
+            1227014
+          ],
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2029-Q4"
+        },
+        {
+          "name": "Grossdietwil, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2029-Q4"
+        },
+        {
+          "name": "Grossdietwil, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": ""
+        }
+      ]
+    },
+    {
+      "bfs": 1139,
+      "name": "Pfaffnau",
+      "id": "gde-pfaffnau",
+      "ziel": "2029",
+      "solidaritaet": {
+        "betrag": 0,
+        "anzahl": 0
+      },
+      "gebiete": [
+        {
+          "name": "Pfaffnau",
+          "zone": "bauzone",
+          "teil": "bauzone",
+          "ort": [
+            2635083,
+            1230119
+          ],
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2027-Q3"
+        },
+        {
+          "name": "Pfaffnau, Bauetappe 1",
+          "zone": "ausserhalb",
+          "teil": "etappe1",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": "2027-Q2"
+        },
+        {
+          "name": "Pfaffnau, Bauetappe 2",
+          "zone": "ausserhalb",
+          "teil": "etappe2",
+          "schritt": 1,
+          "seit": "2026-08",
+          "naechster_termin": ""
+        }
+      ]
+    }
+  ]
+}
