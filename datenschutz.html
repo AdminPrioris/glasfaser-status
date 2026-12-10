@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz – PRIORIS</title>
 <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* In einer fremden Seite eingebettet: deren Kopf trägt die Marke schon */
+try{ if(window.parent!==window) document.documentElement.classList.add('eingebettet'); }catch(e){}</script>
 <style>
+.eingebettet .brand{display:none}
+.eingebettet body{display:flow-root}  /* Aussenabstände zählen zur gemeldeten Höhe */
+.eingebettet .topbar{padding:10px 0;margin-bottom:24px}
+.eingebettet .nav{margin-left:0}
 /* Schrift liegt bei den Seiten selbst (public/fonts/) – kein Abruf bei Dritten.
    Source Sans 3, SIL Open Font License 1.1, siehe fonts/OFL.txt */
 @font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;
@@ -18,8 +24,9 @@
   --ink:#243742; --muted:#79878F; --accent:#8B4140; --cream:#FFF9ED; --line:#E4E7E9;
   --grau:#D3DADD;
   --e1:#F2DCDA; --e2:#D7A19B; --e3:#A85F58; --e4:#8B4140;   /* Bauzone, rot */
+  --k1:#F4E1DF; --k2:#E0A9A2; --k3:#B4534A; --k4:#2F5A6B;   /* Karte: Planung, Kontakt, Bau, Anschluss bereit */
 }
-body.orange{--e1:#FBEBC8; --e2:#F3C471; --e3:#E08A1E; --e4:#B45F12;}
+body.orange{--e1:#FBEBC8; --e2:#F3C471; --e3:#E08A1E; --e4:#B45F12; --k1:#FBEBC8; --k2:#F3C471; --k3:#DE7F12; --k4:#2F5A6B;}
 body.blau{--e1:#DCE6EA; --e2:#A9C2CC; --e3:#5E8798; --e4:#2F5A6B;}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);
@@ -83,7 +90,7 @@ details summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--accent
 
 /* Karte */
 .karte-box{margin:26px 0}
-svg#karte{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+svg#karte{width:100%;max-width:600px;height:auto;display:block;margin:0 auto}
 .bg{fill:#F7F8F8}
 .ctx path{fill:#EDEFF0;stroke:#F7F8F8;stroke-width:1;vector-effect:non-scaling-stroke}
 .gde path{fill:var(--grau);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;
@@ -100,8 +107,8 @@ body.ausserhalb .gde path{fill-opacity:.45}
 body.ausserhalb .et1 path{stroke:#4A3326;stroke-width:1.5;fill-opacity:1}
 body.ausserhalb .bz path{fill:#FFFFFF;stroke:#C9D0D3}
 body.nur-aussen .bz path{fill:#FFFFFF;stroke:#C9D0D3}
-.lbl{font-weight:600;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(60,40,40,.5);
-  stroke-width:2.4px;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.lbl{font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.92);
+  stroke-width:3.5px;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
 #bzlabels{display:none}
 .kartenlegende{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
 .kartenlegende span{display:inline-flex;align-items:center;gap:6px;margin:0 9px}
@@ -178,7 +185,7 @@ footer{margin:60px 0 40px;padding-top:16px;border-top:1px solid var(--line);font
 <h2>Adressabfrage</h2>
 <p>Die Adresse, die Sie eingeben, wird in Ihrem Browser mit einer Liste der Gebäude in den 13 Gemeinden verglichen. Ihre Eingabe verlässt dabei Ihr Gerät nicht und wird nicht gespeichert.</p>
 <p>Nur wenn Ihre Adresse in dieser Liste nicht vorkommt, wird der Suchtext an die Adresssuche des Bundes gesendet (geo.admin.ch, Bundesamt für Landestopografie swisstopo, Schweiz), um das Gebäude zu finden.</p>
-<p>Die Liste selbst enthält je Gebäude Strasse, Hausnummer, Postleitzahl, Ort, den eidgenössischen Gebäudeidentifikator (EGID) und die Bauetappe. Sie enthält keine Namen und keine Angaben zu Bestellungen oder Verträgen.</p>
+<p>Die Liste selbst enthält je Gebäude Strasse, Hausnummer, Postleitzahl, Ort, den eidgenössischen Gebäudeidentifikator (EGID), die Bauetappe und – wo vorhanden – den Termin, den die Swisscom in ihrem öffentlichen Verfügbarkeits-Checker für diese Adresse nennt. Sie enthält keine Namen und keine Angaben zu Bestellungen oder Verträgen.</p>
 <h2>Bereitstellung der Seiten</h2>
 <p>Die Seiten liegen bei GitHub Pages, einem Dienst der GitHub, Inc., San Francisco, USA. Wie jeder Webserver erhält GitHub beim Aufruf technische Angaben: Ihre IP-Adresse, den Zeitpunkt, die abgerufene Seite und Angaben zu Browser und Gerät. Das ist nötig, um die Seite auszuliefern und den Betrieb zu sichern. PRIORIS Verbund AG erhält diese Protokolle nicht.</p>
 <h2>E-Mail</h2>
@@ -207,6 +214,17 @@ footer{margin:60px 0 40px;padding-top:16px;border-top:1px solid var(--line);font
   document.addEventListener('prioris-analyse', zeigen);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', zeigen); else zeigen();
 })();
+</script>
+<script>
+if(window.parent !== window){
+  // Höhe des Inhalts, nicht des Fensters – sonst kann der Rahmen nie wieder kleiner werden,
+  // wenn von einer langen auf eine kurze Seite gewechselt wird.
+  const messen = () => Math.ceil(document.body.getBoundingClientRect().bottom + window.scrollY) + 30;
+  const senden = () => window.parent.postMessage(
+    {typ:'prioris-hoehe', seite:document.title, hoehe:messen()}, '*');
+  new ResizeObserver(senden).observe(document.body);
+  window.addEventListener('load', senden); setTimeout(senden, 400);
+}
 </script>
 </body>
 </html>

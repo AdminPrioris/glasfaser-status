@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08",
+ "stand": "2026-12-10",
  "phasen": [
   {
    "k": "planung",
@@ -23,7 +23,7 @@
   {
    "id": "gde-ruswil|bz0",
    "gemeinde": "gde-ruswil",
-   "etappe": 0,
+   "etappe": 1,
    "name": "Ruswil Ost – in der Bauzone",
    "teile": [
     "bauzone|0"
@@ -48,12 +48,13 @@
    },
    "status": "bereit",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-ruswil|bz1",
    "gemeinde": "gde-ruswil",
-   "etappe": 0,
+   "etappe": 1,
    "name": "Ruswil West – in der Bauzone",
    "teile": [
     "bauzone|1"
@@ -78,7 +79,8 @@
    },
    "status": "bereit",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-ruswil|1",
@@ -90,25 +92,26 @@
    ],
    "termine": {
     "planung": [
-     "2026-01",
-     "2026-06"
+     "",
+     ""
     ],
     "akquisition": [
-     "2026-07",
-     "2026-12"
+     "",
+     ""
     ],
     "bau": [
-     "2027-01",
-     "2027-12"
+     "2026-01",
+     "2026-12"
     ],
     "bereit": [
-     "2027-12",
-     "2027-12"
+     "2026-12",
+     "2026-12"
     ]
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-ruswil|2",
@@ -138,7 +141,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-fischbach|1",
@@ -169,7 +173,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": 128
+   "gebaeude": 128,
+   "grundlage": "cablex"
   },
   {
    "id": "gde-fischbach|2",
@@ -199,7 +204,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-entlebuch|1",
@@ -230,7 +236,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-entlebuch|2",
@@ -260,7 +267,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-hergiswil-bei-willisau|bz0",
@@ -290,7 +298,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": 229
+   "gebaeude": 229,
+   "grundlage": "grob"
   },
   {
    "id": "gde-hergiswil-bei-willisau|a",
@@ -321,7 +330,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-escholzmatt-marbach|bz0",
@@ -351,7 +361,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-escholzmatt-marbach|a0",
@@ -382,7 +393,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-escholzmatt-marbach|bz1",
@@ -412,7 +424,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-escholzmatt-marbach|a1",
@@ -443,7 +456,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-romoos|bz0",
@@ -473,7 +487,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": 51
+   "gebaeude": 51,
+   "grundlage": "cablex"
   },
   {
    "id": "gde-romoos|a",
@@ -504,7 +519,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-menznau|bz0",
@@ -534,7 +550,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-menznau|a",
@@ -565,7 +582,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-fluhli|bz0",
@@ -595,7 +613,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-fluhli|bz1",
@@ -625,7 +644,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-fluhli|a",
@@ -656,7 +676,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-hasle-lu|bz0",
@@ -686,7 +707,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": 271
+   "gebaeude": 271,
+   "grundlage": "grob"
   },
   {
    "id": "gde-hasle-lu|a",
@@ -717,7 +739,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-schupfheim|bz0",
@@ -747,7 +770,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-schupfheim|a",
@@ -778,7 +802,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-wolhusen|bz0",
@@ -808,7 +833,8 @@
    },
    "status": "bereit",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-wolhusen|a",
@@ -839,7 +865,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-grossdietwil|bz0",
@@ -869,7 +896,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-grossdietwil|a",
@@ -900,7 +928,8 @@
    },
    "status": "auto",
    "hinweis": "",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-pfaffnau|bz0",
@@ -930,7 +959,8 @@
    },
    "status": "auto",
    "hinweis": "Pfaffnau wird als letzte Gemeinde erschlossen.",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   },
   {
    "id": "gde-pfaffnau|a",
@@ -961,7 +991,8 @@
    },
    "status": "auto",
    "hinweis": "Pfaffnau wird als letzte Gemeinde erschlossen.",
-   "gebaeude": null
+   "gebaeude": null,
+   "grundlage": "grob"
   }
  ]
 }
